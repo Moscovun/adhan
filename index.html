@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14634e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>جدول الأذان والإمامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--g:#14634e;--gd:#0e4c3c;--acc:#5b9b81;--mint:#e8f3ee;--ink:#123a2f;--mut:#6b847b;--line:#e3ece8;--red:#cf3f3f;--redbg:#fdeeee;--amb:#a86d00;--ambbg:#fff3d9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:#fff;font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.55;min-height:100vh;overflow-x:hidden}
+body.lock{overflow:hidden}
+button,input,select{font:inherit}
+button{color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
+a{color:inherit}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.deco{position:fixed;left:-110px;bottom:60px;width:320px;height:320px;opacity:.2;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 12px calc(92px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 4px 12px}
+.t0{font-size:12px;color:#a8d3c2;font-weight:500}
+.t1{font-size:22px;font-weight:700;line-height:1.3}
+.t2{font-size:13px;color:#d3ebe1}
+.mechip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.adm{background:#fff;color:var(--g);font-size:10px;padding:1px 7px;border-radius:999px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;margin-inline-end:6px;vertical-align:middle}
+.mechip .dot{margin:0;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.banner{display:flex;align-items:center;gap:10px;width:100%;background:#fff;color:var(--red);border-radius:16px;padding:11px 14px;margin:0 0 12px;font-weight:700}
+.banner .go{margin-inline-start:auto;font-size:13px;background:var(--redbg);padding:3px 10px;border-radius:999px}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(207,63,63,.5)}70%{box-shadow:0 0 0 9px rgba(207,63,63,0)}100%{box-shadow:0 0 0 0 rgba(207,63,63,0)}}
+.weeknav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.nb{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.wl{flex:1;text-align:center;font-size:14px}
+.todayb{display:block;margin:0 auto;font-size:12px;color:#bfe3d4;text-decoration:underline;text-align:center}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.dy{display:flex;flex-direction:column;align-items:center;padding:7px 0 6px;border-radius:14px;background:rgba(255,255,255,.08);font-size:11px;color:#cfe7dc;position:relative}
+.dy b{font-size:17px;color:#fff;line-height:1.25}
+.dy.on{background:#fff;color:var(--g)}.dy.on b{color:var(--g)}
+.dy.td:not(.on){box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.dy .rd{position:absolute;top:5px;inset-inline-end:6px;width:7px;height:7px;border-radius:50%;background:#ff6b6b}
+.seg{display:flex;background:rgba(0,0,0,.16);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;text-align:center;padding:7px 0;border-radius:9px;font-size:14px;font-weight:600;color:#cfe7dc}
+.seg button.on{background:#fff;color:var(--g)}
+.seg.sm button{font-size:13px;padding:5px 0}
+.seg label{flex:1;text-align:center;cursor:pointer}
+.seg label input{display:none}
+.seg label span{display:block;padding:7px 0;border-radius:9px;font-weight:600;font-size:14px}
+.card .seg,.sh .seg{background:var(--mint)}
+.card .seg label span,.sh .seg label span{color:var(--mut)}
+.card .seg button,.sh .seg button{color:var(--mut)}
+.seg label input:checked+span{background:#fff;color:var(--g);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:2px 4px 8px;font-size:15px}
+.dayhead span{font-size:13px;color:#bfe3d4}
+.pcard{background:#fff;color:var(--ink);border-radius:20px;padding:10px 12px 4px;margin-bottom:10px}
+.pcard.next{box-shadow:0 0 0 3px #9fd3bd}
+.ph{display:flex;align-items:center;gap:8px;padding:0 2px 6px}
+.pn{font-size:17px;font-weight:700}
+.pt{margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--g);background:var(--mint);padding:2px 10px;border-radius:999px}
+.nx{font-size:11px;background:var(--g);color:#fff;padding:1px 8px;border-radius:999px}
+.srow{display:flex;align-items:center;gap:8px;width:100%;padding:9px 6px;border-top:1px solid var(--line);font-size:14.5px}
+.srow.mine{background:var(--mint);border-radius:10px;border-top-color:transparent}
+.srow .rl{width:56px;flex:none;font-size:12px;color:var(--mut);font-weight:600}
+.srow .who{flex:1;min-width:0;font-weight:600;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.chev{color:#b5c6bf;display:flex}.chev svg{width:16px;height:16px}
+.chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex:none}
+.chip.red{background:var(--redbg);color:var(--red)}
+.chip.amb{background:var(--ambbg);color:var(--amb)}
+.chip.gray{background:#eef1f0;color:#6d7a76}
+.chip.dash{border:1.5px dashed #c5d3cd;color:var(--mut);padding:1px 7px}
+.chip.note{background:var(--mint);color:var(--g)}
+.mut{color:var(--mut)}.sm{font-size:12.5px}
+s{color:#9aa8a3;text-decoration-thickness:1.5px}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:14px;margin-bottom:12px}
+.card.empty{text-align:center;color:var(--mut);padding:22px 14px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ch b{font-size:16px}.ch small{font-size:12px;color:var(--mut)}
+h2.sec{font-size:16px;font-weight:700;margin:16px 4px 8px;display:flex;align-items:baseline;gap:8px}
+h2.sec small{font-weight:500;color:#bfe3d4;font-size:12px}
+.gridcard{padding:8px 5px 12px}
+.grid{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.grid th{font-size:11px;font-weight:600;color:var(--mut);padding:2px 0 4px;line-height:1.3;text-align:center}
+.grid th small{font-size:12px;color:var(--ink);font-weight:700;display:inline-block;min-width:20px}
+.grid th.td small{background:var(--g);color:#fff;border-radius:6px}
+.grid th.pr{width:38px;text-align:start;font-size:11.5px;color:var(--ink);padding-inline-start:1px}
+.grid td{padding:0}
+.cell{width:100%;height:46px;border-radius:9px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;overflow:hidden;white-space:nowrap;background:#f2f6f4;color:var(--ink);padding:0 1px;text-align:center}
+.cell span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cell small{font-size:8.5px;font-weight:600;opacity:.9}
+.cell.l1{font-size:9.5px}.cell.l2{font-size:8.5px;letter-spacing:-.2px}
+.cell.em{background:#fff;border:1.5px dashed #cfdcd6;color:#b6c4be}
+.cell.cl{background:repeating-linear-gradient(135deg,#eef2f0 0 5px,#e2e8e5 5px 10px)}
+.cell.wd{background:var(--redbg);color:var(--red)}
+.cell.op{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.cell.ms{background:#eceeed;color:#8a9692}
+.cell.cv{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #e9a823}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:10px 6px 0;font-size:12.5px}
+.lg{display:flex;align-items:center;gap:5px}
+.lg b{color:var(--mut);font-weight:600}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}
+em{font-style:normal;font-size:11px;background:var(--mint);color:var(--g);padding:0 6px;border-radius:999px;font-weight:700}
+em.r{background:var(--redbg);color:var(--red)}
+.gapl{margin:8px 6px 0;font-size:12.5px;color:var(--amb);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:12px;color:var(--mut);font-weight:600;text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:not(:first-child),.tbl th:not(:first-child){text-align:center}
+.tbl td.over{color:var(--red);font-weight:700}
+.tbl td.hl{font-weight:700}
+.tbl.det td,.tbl.det th{text-align:start;font-size:12.5px}
+.warn{background:var(--ambbg);color:#7a5200;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+.okl{background:var(--mint);color:var(--g);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:6px}
+.tred{color:var(--red)}
+.req .rq1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.req .rq1 b{font-size:16px}
+.req .rq2{margin:6px 0 2px;font-size:14px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}.row2 .btn{flex:1;min-width:30%}
+.list{padding:4px 14px}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 0;border-bottom:1px solid var(--line);text-align:start}
+.lrow:last-child{border-bottom:0}
+.lrow.st{padding:8px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:12px 14px;border-radius:14px;font-weight:700;font-size:15px;margin-top:8px;text-decoration:none;text-align:center}
+.btn.pri{background:var(--g);color:#fff}
+.btn.sec{background:var(--mint);color:var(--g)}
+.btn.dan{background:var(--red);color:#fff}
+.btn.ghost{background:#f2f5f4;color:var(--ink)}
+.btn.light{background:#fff;color:var(--g)}
+.btn.wa{background:#e5f7ec;color:#10804a}
+.busy{opacity:.55;pointer-events:none}
+.lnk{color:var(--g);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:4px}
+.lnk svg{width:16px;height:16px}
+.pf1{display:flex;align-items:center;gap:12px}.pf1 b{font-size:18px}
+.big{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:19px;flex:none}
+.pf1 .lnk{margin-inline-start:auto}
+.stats,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tiles{grid-template-columns:repeat(4,1fr);margin:0 0 12px}
+.stats div,.tiles div{background:var(--mint);border-radius:14px;padding:10px 4px;text-align:center;color:var(--ink)}
+.tiles div{background:#fff}
+.stats b,.tiles b{display:block;font-size:22px;color:var(--g);line-height:1.25}
+.stats span,.tiles span{font-size:11.5px;color:var(--mut);font-weight:600}
+.load{margin-top:10px;font-size:13px;color:var(--mut);text-align:center}
+.urow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.urow:last-of-type{border-bottom:0}
+.urow input{width:20px;height:20px;accent-color:var(--red);flex:none;margin:0}
+.cbsp{width:20px;flex:none}
+.ut{flex:1;min-width:0;font-size:14px}
+.in{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);background:#fafcfb;font-size:16px}
+.in:focus{outline:none;border-color:var(--acc);background:#fff}
+.in.mt{margin-top:8px}
+select.in{appearance:auto}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+.ck{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14.5px}
+.ck input{width:19px;height:19px;accent-color:var(--g);margin:0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pal{display:flex;flex-wrap:wrap;gap:9px}
+.pal label{cursor:pointer}
+.pal input{display:none}
+.pal i{display:block;width:32px;height:32px;border-radius:10px}
+.pal input:checked+i{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.code{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--mint);border-radius:10px;padding:8px 12px;margin-top:6px;direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all}
+.steps{margin:0;padding-inline-start:20px;font-size:14px}.steps li{margin-bottom:9px}
+.steps a{color:var(--g);font-weight:700}
+.adminhd{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 8px}.adminhd b{font-size:17px}.adminhd .lnk{color:#fff}
+.ov{position:fixed;inset:0;background:rgba(4,28,21,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.ov.anim{animation:fd .18s ease-out}.ov.anim .sh{animation:up .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.sh{position:relative;background:#fff;color:var(--ink);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.grab{width:42px;height:4px;border-radius:4px;background:#d6e3dd;margin:2px auto 10px}
+.x{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;border-radius:50%;background:#f1f5f3;display:grid;place-items:center;color:var(--mut)}
+.x svg{width:16px;height:16px}
+.shh{padding-block:2px 8px;padding-inline:2px 40px}.shh b{display:block;font-size:19px}.shh span{font-size:13.5px;color:var(--mut)}
+.kvs{background:#f6f9f8;border-radius:14px;padding:2px 12px;margin:6px 0 4px}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}.kv>span{color:var(--mut);font-size:13px;flex:none}.kv>div{text-align:end;font-weight:600}
+details.admx{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+details.admx summary{font-weight:700;color:var(--g);padding:10px 0 4px;cursor:pointer}
+.done{text-align:center;padding:6px 0 4px}
+.done svg{width:48px;height:48px;color:#fff;background:var(--g);border-radius:50%;padding:11px;stroke-width:2.4}
+.done b{display:block;font-size:19px;margin-top:8px}.done p{color:var(--mut);margin:4px 0 6px}
+.pkg h3{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.pkl{display:flex;flex-wrap:wrap;gap:8px}
+.pk{display:flex;align-items:center;padding:9px 14px;border-radius:12px;background:#f2f6f4;font-weight:600;font-size:14.5px}
+.pk.on{background:var(--g);color:#fff}
+.ttl{font-size:18px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--mint);color:var(--g);font-weight:600;font-size:13px;padding:5px 11px;border-radius:999px}
+nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(10,62,48,.97);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
+nav.bot button{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:#8fbfad;padding:5px 0;position:relative;text-align:center}
+nav.bot button.on{color:#fff}
+nav.bot svg{width:23px;height:23px}
+.badge{position:absolute;top:0;left:50%;margin-left:5px;background:#ff5c5c;color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:999px;line-height:17px;padding:0 4px;text-align:center;font-style:normal}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:#0b2f25;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:#8f2323}
+.loading{text-align:center;padding:60px 0;color:#cfe7dc}
+.spin{width:28px;height:28px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (min-width:600px){.cell{height:54px;font-size:12px}.cell small{font-size:10px}.cell.l1,.cell.l2{font-size:11px;letter-spacing:0}.grid th.pr{width:54px;font-size:13px}}
+.ponly{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000}
+  .deco,header.top,nav.bot,#ban,.noprint,#sheet,.toast{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .ponly{display:block;margin-bottom:12px}.ponly h1{font-size:20px;margin:0}.ponly p{margin:2px 0 0;color:#444}
+  .card,.tiles div{border:1px solid #ccc;break-inside:avoid}
+}
+.hbtns{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none;padding-top:2px}
+.langb{background:rgba(255,255,255,.13);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.mqbtn{display:block;text-align:start}
+.hon{font-size:12px;font-weight:500;color:#cfe7dc;white-space:nowrap}
+.nw{white-space:nowrap}
+.dd{display:inline-flex;vertical-align:middle;opacity:.75;margin-inline-start:2px}.dd svg{width:18px;height:18px}
+html[lang=en] .t1{font-size:19px}
+.gp{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.gp:last-child{border-bottom:0}.gp>b{width:62px;flex:none;padding-top:4px}
+.chips button.off{background:#eef1f0;color:#9aa8a3}
+.mq{display:flex;align-items:center;gap:12px;width:100%;text-align:start}
+.mq .mqi{width:46px;height:46px;border-radius:14px;background:var(--mint);color:var(--g);display:grid;place-items:center;flex:none}
+.mq .mqi svg{width:26px;height:26px}
+.mqt{flex:1;min-width:0}.mqt b{display:block;font-size:16px}.mqt small{color:var(--mut);font-size:12.5px}
+.mq.on{box-shadow:0 0 0 3px #9fd3bd}
+.mqs .mq{background:#f4f8f6;margin-bottom:8px}
+html[lang=en] .grid th.pr{width:52px}
+</style>
+</head>
+<body>
+<svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path fill="#5b9b81" d="M118 12a88 88 0 0 0 0 176a120 120 0 0 1 0-176z"/></svg>
+<div class="wrap">
+  <header class="top" id="hdr"></header>
+  <div id="ban"></div>
+  <main id="main"><div class="loading"><div class="spin"></div></div></main>
+</div>
+<nav class="bot" id="nav"></nav>
+<div id="sheet"></div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module">
+// ======================================================================
+//  إعدادات الربط — تتعدل مرة وحدة قبل الرفع
+//  الصق إعدادات Firebase مكان null (من: إعدادات المشروع ← تطبيق الويب)
+//  مثال:
+//  const FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", projectId: "...",
+//                            storageBucket: "...", messagingSenderId: "...", appId: "..." };
+//  إذا بقيت null يشتغل التطبيق تجريبياً والبيانات تنحفظ على الجهاز فقط
+// ======================================================================
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDXVbqr_F2urYlIrlh3Pg8gnFEaWdx5WMw",
+  authDomain: "adhan-kfupm.firebaseapp.com",
+  projectId: "adhan-kfupm",
+  storageBucket: "adhan-kfupm.firebasestorage.app",
+  messagingSenderId: "646327038672",
+  appId: "1:646327038672:web:d61ad318de636cd24fa4d5"
+};
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+
+// ---------- المساجد ----------
+const MOSQUES = [
+  {id:'abubakr', ar:'مسجد أبي بكر الصديق', hon:'رضي الله عنه', en:'Abu Bakr Al-Siddiq Mosque'},
+  {id:'omar',    ar:'مسجد عمر بن الخطاب', hon:'رضي الله عنه', en:'Omar ibn Al-Khattab Mosque'},
+  {id:'ali',     ar:'مسجد علي بن أبي طالب', hon:'رضي الله عنه', en:'Ali ibn Abi Talib Mosque'},
+  {id:'zubair',  ar:'مسجد الزبير بن العوام', hon:'رضي الله عنه', en:'Al-Zubair ibn Al-Awwam Mosque'},
+  {id:'binbaz',  ar:'مسجد ابن باز', hon:'رحمه الله', en:'Ibn Baz Mosque'}
+];
+const MQ = id => MOSQUES.find(m=>m.id===id) || null;
+
+// ---------- ثوابت ----------
+const DAYS = [
+  {k:'sun',n:'الأحد',s:'أحد',en:'Sunday',es:'Sun'},{k:'mon',n:'الإثنين',s:'إثنين',en:'Monday',es:'Mon'},
+  {k:'tue',n:'الثلاثاء',s:'ثلاثاء',en:'Tuesday',es:'Tue'},{k:'wed',n:'الأربعاء',s:'أربعاء',en:'Wednesday',es:'Wed'},
+  {k:'thu',n:'الخميس',s:'خميس',en:'Thursday',es:'Thu'},{k:'fri',n:'الجمعة',s:'جمعة',en:'Friday',es:'Fri'},
+  {k:'sat',n:'السبت',s:'سبت',en:'Saturday',es:'Sat'}];
+const PR = [{k:'fajr',n:'الفجر',en:'Fajr',j:1},{k:'dhuhr',n:'الظهر',en:'Dhuhr',j:0},{k:'asr',n:'العصر',en:'Asr',j:0},{k:'maghrib',n:'المغرب',en:'Maghrib',j:1},{k:'isha',n:'العشاء',en:'Isha',j:1}];
+const PRK = Object.fromEntries(PR.map((p,i)=>[p.k,{...p,i}]));
+const ROLE = {m:{one:['المؤذن','Muezzin'],many:['المؤذنون','Muezzins'],short:['مؤذن','muezzin']}, i:{one:['الإمام','Imam'],many:['الأئمة','Imams'],short:['إمام','imam']}};
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PALETTE = ['#a83a3a','#d1495b','#e07b1a','#c99a0e','#7aa95c','#2e9e57','#16867a','#1f9bb0','#3d7fc4','#5a5fc7','#8e5bb5','#c2577f','#8a6a4b','#5f6b73'];
+const DEL = Symbol('del');
+
+const ICON = {
+  cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  user:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>',
+  chart:'<svg class="i" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',
+  gear:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg>',
+  chevR:'<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  chevL:'<svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  down:'<svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+  chat:'<svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8.3 19z"/></svg>',
+  check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  copy:'<svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  print:'<svg class="i" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg>',
+  mosque:'<svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M5 20v-7h14v7M12 4.5c-3.4 2-5.2 3.9-5.2 6.3h10.4c0-2.4-1.8-4.3-5.2-6.3zM12 2.5v2M10 20v-3a2 2 0 0 1 4 0v3"/></svg>'
+};
+
+// ---------- أدوات ----------
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone = o => typeof structuredClone==='function' ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+class UErr extends Error {}
+const mem = {};
+const LS = {
+  get(k){ try{ const v=localStorage.getItem(k); return v===null ? (mem[k] ?? null) : v; }catch{ return mem[k] ?? null; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,v); }catch{} },
+  del(k){ delete mem[k]; try{ localStorage.removeItem(k); }catch{} }
+};
+const safe = c => /^#[0-9a-fA-F]{6}$/.test(c||'') ? c : '#9aa9a3';
+const textOn = hex => { const n=parseInt(safe(hex).slice(1),16); const L=(0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255; return L>0.55?'#14322a':'#fff'; };
+const short = n => String(n||'').trim().split(/\s+/)[0] || '';
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d]=String(s).split('-').map(Number); return new Date(y,(m||1)-1,d||1); };
+const addDays = (s,n) => { const d=parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const today = () => ymd(new Date());
+const weekStart = s => { const d=parse(s); d.setDate(d.getDate()-d.getDay()); return ymd(d); };
+const dayOf = s => DAYS[parse(s).getDay()];
+const dayKey = s => dayOf(s).k;
+const exId = (role,date,pr) => `${role}_${String(date).replace(/-/g,'')}_${pr}`;
+const validDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s||'');
+
+// ---------- اللغة ----------
+const ui={lang:LS.get('lang')==='en'?'en':'ar',mid:'',tab:'sched',date:today(),view:LS.get('view')==='week'?'week':'day',grole:'m',me:'',reqRole:'',repTerm:'',dirty:false};
+const tr = (a,e) => ui.lang==='en' ? e : a;
+const pk = (L,a,e) => L==='en' ? e : a;
+const R1 = (r,k,L=ui.lang) => ROLE[r][k][L==='en'?1:0];
+const prN = (pr,L=ui.lang) => L==='en' ? PRK[pr].en : PRK[pr].n;
+const slotName = (role,pr,L=ui.lang) => L==='en' ? `${PRK[pr].en} ${role==='m'?'Adhan':'Imam'}` : `${role==='m'?'أذان':'إمامة'} ${PRK[pr].n}`;
+const dayN = (d,L=ui.lang) => L==='en' ? d.en : d.n;
+const dayS = d => tr(d.s,d.es);
+const dayByKey = k => DAYS.find(d=>d.k===k);
+const nPr = (n,L=ui.lang) => L==='en' ? (n===1?'1 prayer':`${n} prayers`) : (n===1?'صلاة وحدة':n===2?'صلاتين':n<=10?`${n} صلوات`:`${n} صلاة`);
+const fmtDate = (s,L=ui.lang) => { const d=parse(s); return `${dayN(DAYS[d.getDay()],L)} ${d.getDate()} ${(L==='en'?MONTHS_EN:MONTHS)[d.getMonth()]}`; };
+const fmtShort = (s,L=ui.lang) => { const d=parse(s); return `${d.getDate()} ${(L==='en'?MONTHS_EN:MONTHS)[d.getMonth()]}`; };
+const back = () => ui.lang==='en' ? ICON.chevL : ICON.chevR;
+const fwd = () => ui.lang==='en' ? ICON.chevR : ICON.chevL;
+const mName = (m,L=ui.lang) => m ? (L==='en' ? m.en : `${m.ar} ${m.hon}`) : '';
+function hijri(s){ try{ return new Intl.DateTimeFormat(ui.lang==='en'?'en-u-ca-islamic-umalqura':'ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long'}).format(parse(s)); }catch{ return ''; } }
+function isRamadan(s){ try{ const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).formatToParts(parse(s)); return +p.find(x=>x.type==='month').value===9; }catch{ return false; } }
+function applyLang(){ const h=document.documentElement; h.lang=ui.lang; h.dir=ui.lang==='en'?'ltr':'rtl'; document.title=tr('جدول الأذان والإمامة','Adhan & Imamate Schedule'); }
+
+// ---------- أوقات الصلاة (أم القرى — الظهران) ----------
+const LAT=26.307, LNG=50.146, TZ=3;
+function julian(y,m,d){ if(m<=2){y--;m+=12;} const A=Math.floor(y/100), B=2-A+Math.floor(A/4); return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5; }
+function computeTimes(y,m,d,ram){
+  const dtr=x=>x*Math.PI/180, rtd=x=>x*180/Math.PI, fix=(a,b)=>a-b*Math.floor(a/b);
+  const jd0=julian(y,m,d)-LNG/(15*24);
+  const sp=jd=>{ const D=jd-2451545; const g=fix(357.529+0.98560028*D,360), q=fix(280.459+0.98564736*D,360);
+    const L=fix(q+1.915*Math.sin(dtr(g))+0.020*Math.sin(dtr(2*g)),360), e=23.439-0.00000036*D;
+    const RA=rtd(Math.atan2(Math.cos(dtr(e))*Math.sin(dtr(L)),Math.cos(dtr(L))))/15;
+    return {decl:rtd(Math.asin(Math.sin(dtr(e))*Math.sin(dtr(L)))), eqt:q/15-fix(RA,24)}; };
+  const mid=t=>fix(12-sp(jd0+t).eqt,24);
+  const at=(a,t,ccw)=>{ const dec=sp(jd0+t).decl, n=mid(t);
+    const v=rtd(Math.acos((-Math.sin(dtr(a))-Math.sin(dtr(dec))*Math.sin(dtr(LAT)))/(Math.cos(dtr(dec))*Math.cos(dtr(LAT)))))/15;
+    return ccw?n-v:n+v; };
+  const asr=(f,t)=>{ const dec=sp(jd0+t).decl; return at(-rtd(Math.atan(1/(f+Math.tan(dtr(Math.abs(LAT-dec)))))),t); };
+  let T={fajr:5,sunrise:6,dhuhr:12,asr:13,sunset:18};
+  for(let i=0;i<2;i++){ const p={}; for(const k in T) p[k]=T[k]/24;
+    T={fajr:at(18.5,p.fajr,true),sunrise:at(0.833,p.sunrise,true),dhuhr:mid(p.dhuhr),asr:asr(1,p.asr),sunset:at(0.833,p.sunset)}; }
+  const adj=h=>h+TZ-LNG/15;
+  const r={fajr:adj(T.fajr),dhuhr:adj(T.dhuhr),asr:adj(T.asr),maghrib:adj(T.sunset)};
+  r.isha=r.maghrib+(ram?2:1.5);
+  return r;
+}
+const _tc={};
+function times(s){ if(_tc[s]) return _tc[s]; const d=parse(s); return _tc[s]=computeTimes(d.getFullYear(),d.getMonth()+1,d.getDate(),isRamadan(s)); }
+function fmtTime(h,L=ui.lang){ if(h==null||isNaN(h)) return '--'; let m=Math.round(h*60); m=((m%1440)+1440)%1440; let H=Math.floor(m/60); const ap=L==='en'?(H<12?'AM':'PM'):(H<12?'ص':'م'); H=H%12||12; return `${H}:${pad(m%60)} ${ap}`; }
+
+// ---------- البيانات الأولية ----------
+function emptyGrid(){ const o={}; for(const d of DAYS) for(const p of PR) o[`${d.k}_${p.k}`]=null; return o; }
+function buildSeed(mid){
+  const cfg={term:'262',ntfy:`adhan-${mid}-`+Math.random().toString(36).slice(2,8),rules:{maxTotal:9,maxJahri:7,maxFajr:2},pin:null};
+  if(mid!=='omar') return {v:1,cfg,people:{},sched:{m:emptyGrid(),i:emptyGrid()},closed:{},notes:{},ex:{}};
+  // مسجد عمر بن الخطاب — من جداول الإكسل
+  const P=(name,role,color,order,x={})=>({name,role,color,order,reserve:false,withdrawn:false,...x});
+  const people={
+    ahmad:P('أحمد سيف','m','#a83a3a',1), saif:P('سيف المالكي','m','#1f9bb0',2),
+    malik:P('مالك الرشودي','m','#c99a0e',3), rayan:P('ريان','m','#e07b1a',4,{reserve:true}),
+    abdulrahman:P('عبدالرحمن','i','#2e9e57',1), abdullah:P('عبدالله','i','#e07b1a',2),
+    albaraa:P('البراء','i','#3d7fc4',3), mohammed:P('محمد','i','#7aa95c',4,{withdrawn:true})
+  };
+  const grid=rows=>{ const o=emptyGrid(); for(const [pr,byDay] of Object.entries(rows)) for(const [d,pid] of Object.entries(byDay)) o[`${d}_${pr}`]=pid; return o; };
+  const all=pid=>Object.fromEntries(DAYS.map(d=>[d.k,pid]));
+  const m=grid({
+    fajr:{sat:'malik',fri:'rayan',thu:'rayan',wed:'malik',tue:'rayan',mon:'malik',sun:'rayan'},
+    dhuhr:{sat:'ahmad'},
+    asr:{sat:'ahmad',fri:'ahmad',thu:'saif',wed:'saif',tue:'malik',mon:'saif',sun:'saif'},
+    maghrib:all('ahmad'),
+    isha:{sat:'ahmad',fri:'saif',thu:'saif',wed:'saif',tue:'saif',mon:'saif',sun:'saif'}
+  });
+  const i=grid({
+    fajr:{sat:'mohammed',fri:'abdulrahman',thu:'abdullah',wed:'albaraa',tue:'abdullah',mon:'abdullah',sun:'abdulrahman'},
+    dhuhr:{sat:'mohammed'},
+    asr:{sat:'mohammed',fri:'abdullah',thu:'abdulrahman',wed:'abdulrahman',tue:'abdulrahman',mon:'albaraa',sun:'abdulrahman'},
+    maghrib:{sat:'albaraa',fri:'abdullah',thu:'abdullah',wed:'abdullah',tue:'mohammed',mon:'albaraa',sun:'mohammed'},
+    isha:{sat:'albaraa',fri:'abdullah',thu:'mohammed',wed:'albaraa',tue:'albaraa',mon:'albaraa',sun:'abdulrahman'}
+  });
+  return {v:1,cfg,people,sched:{m,i},closed:{i_fri_dhuhr:true},notes:{i_thu_maghrib:'درس',i_mon_isha:'درس',i_sun_isha:'درس'},ex:{}};
+}
+
+// ---------- التخزين ----------
+function applyPatch(obj,patch){
+  for(const [path,val] of Object.entries(patch)){
+    const parts=path.split('.'); let o=obj;
+    for(let i=0;i<parts.length-1;i++){ if(typeof o[parts[i]]!=='object'||o[parts[i]]===null) o[parts[i]]={}; o=o[parts[i]]; }
+    const last=parts[parts.length-1]; if(val===DEL) delete o[last]; else o[last]=clone(val);
+  }
+}
+class LocalStore{
+  constructor(key){ this.key=key; this.cbs=[]; this.kind='local'; this.onStorage=e=>{ if(e.key===this.key&&e.newValue){ try{ this.st=JSON.parse(e.newValue); this.emit(); }catch{} } }; }
+  async init(seedFn){
+    const raw=LS.get(this.key); let st=null;
+    if(raw){ try{ st=JSON.parse(raw); }catch{ LS.set(this.key+'_corrupt_'+Date.now(),raw); } }
+    this.st=st||seedFn(); if(!st) this.save();
+    try{ addEventListener('storage',this.onStorage); }catch{}
+    this.emit();
+  }
+  close(){ try{ removeEventListener('storage',this.onStorage); }catch{} this.cbs=[]; }
+  save(){ LS.set(this.key,JSON.stringify(this.st)); }
+  emit(){ const c=clone(this.st); this.cbs.forEach(f=>f(c)); }
+  subscribe(f){ this.cbs.push(f); }
+  async update(patch){ applyPatch(this.st,patch); this.save(); this.emit(); }
+  async transact(fn){ const p=fn(clone(this.st)); if(p&&Object.keys(p).length) await this.update(p); }
+}
+let fbCtx=null;
+async function fbInit(){
+  if(fbCtx) return fbCtx;
+  const [{initializeApp},fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-firestore.js')]);
+  fbCtx={fs,db:fs.getFirestore(initializeApp(FIREBASE_CONFIG))}; return fbCtx;
+}
+class FireStore{
+  constructor(id){ this.id=id; this.cbs=[]; this.kind='fire'; }
+  async init(seedFn){
+    const {fs,db}=await fbInit(); this.fs=fs; this.db=db; this.ref=fs.doc(db,'mosques',this.id);
+    await fs.runTransaction(db,async t=>{ const s=await t.get(this.ref); if(!s.exists()) t.set(this.ref,seedFn()); });
+    if(this.closed) return;
+    this.unsub=fs.onSnapshot(this.ref,s=>{ if(s.exists()){ const d=s.data(); this.cbs.forEach(f=>f(d)); } },err=>storeError(err));
+  }
+  close(){ this.closed=true; try{ this.unsub&&this.unsub(); }catch{} this.cbs=[]; }
+  subscribe(f){ this.cbs.push(f); }
+  conv(p){ const o={}; for(const [k,v] of Object.entries(p)) o[k]= v===DEL ? this.fs.deleteField() : v; return o; }
+  async update(p){ await this.fs.updateDoc(this.ref,this.conv(p)); }
+  async transact(fn){ await this.fs.runTransaction(this.db,async t=>{ const s=await t.get(this.ref); const p=fn(s.data()); if(p&&Object.keys(p).length) t.update(this.ref,this.conv(p)); }); }
+}
+
+// ---------- الحالة ----------
+let S=null, store=null, busy=false, booted=false, sheet=null, confirmCb=null, adminHash='';
+const K = k => `${k}_${ui.mid}`;
+function normalize(d){
+  d=d||{}; d.cfg=d.cfg||{}; d.cfg.term=String(d.cfg.term||'—');
+  d.people=d.people||{}; d.sched=d.sched||{}; d.sched.m=d.sched.m||{}; d.sched.i=d.sched.i||{};
+  d.closed=d.closed||{}; d.notes=d.notes||{}; d.ex=d.ex||{}; return d;
+}
+const MS = () => MQ(ui.mid);
+const meP = () => (ui.me && S?.people?.[ui.me]) ? {id:ui.me,...S.people[ui.me]} : null;
+const isAdmin = () => !!(S?.cfg?.pin && adminHash && adminHash===S.cfg.pin);
+const people = role => Object.entries(S.people||{}).map(([id,p])=>({id,...p})).filter(p=>p&&p.name&&(!role||p.role===role))
+  .sort((a,b)=>(+!!a.withdrawn - +!!b.withdrawn)||(+!!a.reserve - +!!b.reserve)||((a.order||0)-(b.order||0))||String(a.name).localeCompare(String(b.name),'ar'));
+const pname = (id,fb='') => S.people?.[id]?.name || fb || tr('محذوف','deleted');
+const pcolor = id => safe(S.people?.[id]?.color);
+const pdot = id => `<i class="dot" style="background:${pcolor(id)}"></i>`;
+const rules = st => ({maxTotal:9,maxJahri:7,maxFajr:2,...(st.cfg?.rules||{})});
+const allEx = () => Object.entries(S.ex||{}).filter(([,e])=>e&&ROLE[e.role]&&PRK[e.pr]&&validDate(e.date)).map(([id,e])=>({id,...e}));
+const sortEx = (a,b) => a.date<b.date?-1:a.date>b.date?1:(PRK[a.pr].i-PRK[b.pr].i)||(a.role<b.role?-1:a.role>b.role?1:0);
+const openReqs = () => allEx().filter(e=>!e.cover && e.date>=today()).sort(sortEx);
+const weeklyOf = (st,role,pid) => Object.entries(st.sched?.[role]||{}).filter(([k,v])=>v===pid && !st.closed?.[`${role}_${k}`]).map(([k])=>k);
+
+function slotInfo(role,date,pr){
+  const day=dayKey(date), k=`${day}_${pr}`;
+  const closed=!!S.closed?.[`${role}_${k}`];
+  const raw=S.sched?.[role]?.[k]||null; const p=raw&&S.people?.[raw]?S.people[raw]:null;
+  const exid=exId(role,date,pr), ex=S.ex?.[exid]||null;
+  const note=S.notes?.[`${role}_${k}`]||'', past=date<today();
+  let st;
+  if(ex) st=ex.cover?'covered':(past?'missed':'open');
+  else if(closed) st='closed';
+  else if(!p) st='empty';
+  else if(p.withdrawn) st='withdrawn';
+  else st='ok';
+  return {role,date,pr,day,k,closed,pid:p?raw:null,p,ex,exid,note,past,st};
+}
+
+// قواعد الأئمة
+function iload(st,pid){ const o={total:0,jahri:0,fajr:0};
+  for(const [k,v] of Object.entries(st.sched?.i||{})){ if(v!==pid||st.closed?.['i_'+k]) continue; const pr=k.split('_')[1]; if(!PRK[pr]) continue; o.total++; if(PRK[pr].j) o.jahri++; if(pr==='fajr') o.fajr++; }
+  return o; }
+function overBy(st,pid,pr){ const L=iload(st,pid), R=rules(st), out=[];
+  if(L.total+1>R.maxTotal) out.push(tr(`وصلت الحد الأعلى (${R.maxTotal} صلوات)`,`max reached (${R.maxTotal} prayers)`));
+  if(PRK[pr].j && L.jahri+1>R.maxJahri) out.push(tr(`وصلت حد الصلوات الجهرية (${R.maxJahri})`,`jahri limit reached (${R.maxJahri})`));
+  if(pr==='fajr' && L.fajr+1>R.maxFajr) out.push(tr(`وصلت حد الفجر (${R.maxFajr})`,`Fajr limit reached (${R.maxFajr})`));
+  return out; }
+function violations(){ const R=rules(S);
+  return people('i').filter(p=>!p.withdrawn).map(p=>{ const L=iload(S,p.id), m=[];
+    if(L.total>R.maxTotal) m.push(tr(`${L.total} صلوات (الحد ${R.maxTotal})`,`${L.total} prayers (limit ${R.maxTotal})`));
+    if(L.jahri>R.maxJahri) m.push(tr(`${L.jahri} جهرية (الحد ${R.maxJahri})`,`${L.jahri} jahri (limit ${R.maxJahri})`));
+    if(L.fajr>R.maxFajr) m.push(tr(`${L.fajr} فجر (الحد ${R.maxFajr})`,`${L.fajr} Fajr (limit ${R.maxFajr})`));
+    return {p,m}; }).filter(x=>x.m.length); }
+function gaps(role){ const out=[];
+  for(const d of DAYS) for(const p of PR){ const k=`${d.k}_${p.k}`; if(S.closed?.[`${role}_${k}`]) continue;
+    const pid=S.sched?.[role]?.[k], pp=pid&&S.people?.[pid]; if(!pp||pp.withdrawn) out.push({day:d.k,pr:p.k}); }
+  return out; }
+const nextDateFor = dk => { let d=today(); for(let i=0;i<7;i++){ if(dayKey(d)===dk) return d; d=addDays(d,1); } return d; };
+
+// ---------- التنبيهات (بالعربي والإنجليزي) ----------
+const appUrl = () => /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}#${ui.mid}` : '';
+async function push(title,message,priority=4){
+  const topic=String(S.cfg?.ntfy||'').trim(); if(!topic) return false;
+  const m=MS(); const body={topic,title,message:`🕌 ${m.ar} · ${m.en}\n${message}`,tags:['mosque'],priority}; const u=appUrl(); if(u) body.click=u;
+  try{ const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(body)}); return r.ok; }catch{ return false; }
+}
+const waHref = t => 'https://wa.me/?text='+encodeURIComponent(t);
+const exLabel = (e,L=ui.lang) => `${slotName(e.role,e.pr,L)} — ${fmtDate(e.date,L)}`;
+function waNeed(list){ const u=appUrl(), m=MS();
+  const ar=`🕌 ${m.ar} ${m.hon}\nمطلوب بديل:\n${list.map(e=>`• ${exLabel(e,'ar')} (بدل ${e.pn})`).join('\n')}`;
+  const en=`Cover needed — ${m.en}:\n${list.map(e=>`• ${exLabel(e,'en')} (for ${e.pn})`).join('\n')}`;
+  return `${ar}\n\n${en}${u?`\n\nاضغط «أنا آخذها» · Tap “I'll take it”:\n${u}`:''}`; }
+async function hashPin(pin){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('adhan:'+pin)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+
+// ---------- العرض ----------
+const loadingHTML = () => `<div class="loading"><div class="spin"></div>${tr('جاري التحميل…','Loading…')}</div>`;
+function render(){
+  applyLang(); rHeader();
+  if(!ui.mid){ $('#ban').innerHTML=''; $('#nav').innerHTML=''; $('#main').innerHTML=vMosques(); if(sheet) renderSheet(false); return; }
+  if(!S){ $('#ban').innerHTML=''; $('#nav').innerHTML=''; $('#main').innerHTML=loadingHTML(); return; }
+  rBanner();
+  $('#main').innerHTML=({sched:vSched,req:vReq,me:vMe,rep:vRep,set:vSet})[ui.tab]();
+  rNav(); if(sheet) renderSheet(false);
+}
+function rHeader(){
+  const m=MS(), me=S?meP():null;
+  const nm=tr(m?.ar,m?.en)||'', cut=nm.lastIndexOf(' '), dd=`<span class="dd">${ICON.down}</span>`;
+  const t1 = m ? `<button class="t1 mqbtn" data-a="mosques">${ui.lang==='ar'?`${esc(nm)} <small class="hon">${m.hon}${dd}</small>`:`${esc(nm.slice(0,cut+1))}<span class="nw">${esc(nm.slice(cut+1))}${dd}</span>`}</button>` : `<div class="t1">${tr('جدول الأذان والإمامة','Adhan & Imamate Schedule')}</div>`;
+  const t2 = m ? `${tr('جدول الأذان والإمامة','Adhan & Imamate')}${S?` · ${tr('فصل','Term')} ${esc(S.cfg.term)}`:''}` : tr('مساجد السكن الجامعي','University housing mosques');
+  $('#hdr').innerHTML=`<div class="brand"><div class="t0">${tr('التوجيه الديني · السكن الجامعي','Religious Guidance · Housing')}</div>${t1}<div class="t2">${t2}</div></div>
+  <div class="hbtns"><button class="langb" data-a="lang" aria-label="${tr('English','العربية')}">${ui.lang==='en'?'عربي':'EN'}</button>${m&&S?`<button class="mechip" data-a="${me?'tab':'pick'}" data-tab="me">${me?`${pdot(me.id)}${esc(me.name)}`:tr('اختر اسمك','Pick your name')}${isAdmin()?`<span class="adm">${tr('مشرف','admin')}</span>`:''}</button>`:''}</div>`;
+}
+function rBanner(){
+  const n=openReqs().length;
+  $('#ban').innerHTML = n && ui.tab!=='req' ? `<button class="banner" data-a="tab" data-tab="req"><span class="pulse"></span><span>${n===1?tr('صلاة وحدة تحتاج بديل','1 prayer needs cover'):tr(`${nPr(n)} تحتاج بديل`,`${n} prayers need cover`)}</span><span class="go">${tr('عرض','View')}</span></button>` : '';
+}
+const TABS=[['sched',['الجدول','Schedule'],'cal'],['req',['الطلبات','Requests'],'bell'],['me',['صفحتي','My page'],'user'],['rep',['التقرير','Report'],'chart'],['set',['الإعدادات','Settings'],'gear']];
+function rNav(){ const n=openReqs().length;
+  $('#nav').innerHTML=TABS.map(([k,l,ic])=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-tab="${k}">${ICON[ic]}<span>${tr(l[0],l[1])}</span>${k==='req'&&n?`<i class="badge">${n}</i>`:''}</button>`).join(''); }
+
+// ----- اختيار المسجد -----
+function mosqueList(){
+  return MOSQUES.map(m=>`<button class="card mq ${m.id===ui.mid?'on':''}" data-a="mosque" data-id="${m.id}"><span class="mqi">${ICON.mosque}</span><span class="mqt"><b>${esc(tr(m.ar,m.en))}</b>${ui.lang==='ar'?`<small>${m.hon}</small>`:''}</span><span class="chev">${fwd()}</span></button>`).join('');
+}
+function vMosques(){ return `<h2 class="sec">${tr('اختر المسجد','Choose your mosque')}</h2>${mosqueList()}`; }
+
+// ----- الجدول -----
+function vSched(){
+  const ws=weekStart(ui.date), days=[...Array(7)].map((_,i)=>addDays(ws,i)), t=today();
+  const openDays=new Set(openReqs().map(e=>e.date));
+  let h='';
+  if(!Object.keys(S.people||{}).length) h+=`<div class="card"><b>${tr('ما فيه أسماء في هذا المسجد للحين','No names in this mosque yet')}</b><div class="mut sm" style="margin-top:4px">${tr('المشرف يضيف المؤذنين والأئمة من الإعدادات، وبعدها كل واحد يختار صلواته.','The supervisor adds muezzins and imams from Settings, then everyone picks their prayers.')}</div><button class="btn sec" data-a="tab" data-tab="set">${tr('الإعدادات','Settings')}</button></div>`;
+  h+=`<div class="weeknav"><button class="nb" data-a="wk" data-n="-7" aria-label="${tr('الأسبوع السابق','Previous week')}">${back()}</button>
+    <div class="wl"><b>${fmtShort(days[0])} – ${fmtShort(days[6])}</b>${(ws!==weekStart(t)||ui.date!==t)?`<button class="todayb" data-a="today">${tr('ارجع لليوم','Back to today')}</button>`:''}</div>
+    <button class="nb" data-a="wk" data-n="7" aria-label="${tr('الأسبوع التالي','Next week')}">${fwd()}</button></div>
+  <div class="seg"><button class="${ui.view==='day'?'on':''}" data-a="view" data-v="day">${tr('يومي','Day')}</button><button class="${ui.view==='week'?'on':''}" data-a="view" data-v="week">${tr('أسبوعي','Week')}</button></div>`;
+  if(ui.view==='day'){
+    h+=`<div class="strip">${days.map(d=>`<button class="dy ${d===ui.date?'on':''} ${d===t?'td':''}" data-a="day" data-d="${d}"><span>${dayS(dayOf(d))}</span><b>${parse(d).getDate()}</b>${openDays.has(d)?'<i class="rd"></i>':''}</button>`).join('')}</div>`;
+    h+=vDay();
+  } else h+=vWeek(days);
+  return h;
+}
+function vDay(){
+  const d=ui.date, T=times(d); let nextPr=null;
+  if(d===today()){ const n=new Date(), hh=n.getHours()+n.getMinutes()/60; nextPr=PR.find(p=>T[p.k]>hh)?.k||null; }
+  let h=`<div class="dayhead"><b>${fmtDate(d)}</b><span>${esc(hijri(d))}</span></div>`;
+  for(const p of PR){
+    h+=`<article class="pcard ${nextPr===p.k?'next':''}"><div class="ph"><span class="pn">${prN(p.k)}</span>${nextPr===p.k?`<span class="nx">${tr('القادمة','Next')}</span>`:''}<span class="pt">${fmtTime(T[p.k])}</span></div>${slotRow('m',d,p.k)}${slotRow('i',d,p.k)}</article>`;
+  }
+  return h;
+}
+function slotRow(role,d,pr){
+  const I=slotInfo(role,d,pr); let who='',chip='';
+  switch(I.st){
+    case 'closed': who=`<span class="mut">${tr('غير مطلوب','Not needed')}</span>`; break;
+    case 'empty': who=`<span class="mut">${tr('لا أحد','Nobody')}</span>`; chip=`<span class="chip dash">${tr('شاغرة','Open')}</span>`; break;
+    case 'withdrawn': who=`${pdot(I.pid)}<s>${esc(I.p.name)}</s>`; chip=`<span class="chip red">${tr('معتذر · شاغرة','Withdrawn · open')}</span>`; break;
+    case 'ok': who=`${pdot(I.pid)}${esc(I.p.name)}`; break;
+    case 'open': who=`${pdot(I.ex.pid)}<s>${esc(I.ex.pn)}</s>`; chip=`<span class="chip red">${tr('يحتاج بديل','Needs cover')}</span>`; break;
+    case 'missed': who=`<s>${esc(I.ex.pn)}</s>`; chip=`<span class="chip gray">${tr('لم تُغطَّ','Not covered')}</span>`; break;
+    case 'covered': who=`${pdot(I.ex.cover)}${esc(I.ex.cn||pname(I.ex.cover))}`; chip=`<span class="chip amb">${tr('بدل','for')} ${esc(short(I.ex.pn))}</span>`; break;
+  }
+  const mine=ui.me && ((I.st==='ok'&&I.pid===ui.me)||I.ex?.cover===ui.me);
+  return `<button class="srow ${mine?'mine':''}" data-a="slot" data-r="${role}" data-d="${d}" data-p="${pr}"><span class="rl">${R1(role,'one')}</span><span class="who">${who}</span>${I.note?`<span class="chip note">${esc(I.note)}</span>`:''}${chip}<span class="chev">${fwd()}</span></button>`;
+}
+function vWeek(days){
+  const role=ui.grole, t=today();
+  let h=`<div class="seg sm"><button class="${role==='m'?'on':''}" data-a="grole" data-r="m">${R1('m','many')}</button><button class="${role==='i'?'on':''}" data-a="grole" data-r="i">${R1('i','many')}</button></div>
+  <div class="card gridcard"><table class="grid"><thead><tr><th class="pr"></th>${days.map(d=>`<th class="${d===t?'td':''}">${dayS(dayOf(d))}<br><small>${parse(d).getDate()}</small></th>`).join('')}</tr></thead><tbody>`;
+  for(const p of PR){ h+=`<tr><th class="pr">${prN(p.k)}</th>${days.map(d=>`<td>${cell(role,d,p.k)}</td>`).join('')}</tr>`; }
+  h+=`</tbody></table>${legend(role)}</div>`;
+  if(role==='i'&&people('i').some(p=>!p.withdrawn)) h+=rulesCard();
+  return h;
+}
+function cell(role,d,pr){
+  const I=slotInfo(role,d,pr); let cls='',style='',txt='',sub='';
+  switch(I.st){
+    case 'closed': cls='cl'; break;
+    case 'empty': cls='em'; txt='—'; break;
+    case 'withdrawn': cls='wd'; txt=short(I.p.name); sub=tr('شاغرة','open'); break;
+    case 'ok': style=`background:${safe(I.p.color)};color:${textOn(I.p.color)}`; txt=short(I.p.name); break;
+    case 'open': cls='op'; txt=short(I.ex.pn); sub=tr('مطلوب','needed'); break;
+    case 'missed': cls='ms'; txt=short(I.ex.pn); sub=tr('لم تُغطَّ','missed'); break;
+    case 'covered': { const c=pcolor(I.ex.cover); cls='cv'; style=`background:${c};color:${textOn(c)}`; txt=short(I.ex.cn||pname(I.ex.cover)); sub=tr('بديل','cover'); break; }
+  }
+  if(!sub&&I.note&&I.st!=='closed') sub=I.note;
+  const lc=txt.length>=8?' l2':txt.length>=6?' l1':'';
+  return `<button class="cell ${cls}${lc}" style="${style}" data-a="slot" data-r="${role}" data-d="${d}" data-p="${pr}"><span dir="auto">${esc(txt)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+}
+function legend(role){
+  const g=gaps(role);
+  return `<div class="legend">${people(role).map(p=>`<span class="lg"><i class="sw" style="background:${safe(p.color)}"></i>${esc(p.name)} <b>${weeklyOf(S,role,p.id).length}</b>${p.reserve?`<em>${tr('احتياطي','reserve')}</em>`:''}${p.withdrawn?`<em class="r">${tr('معتذر','withdrawn')}</em>`:''}</span>`).join('')}</div>
+  ${g.length?`<div class="gapl">${tr(`${nPr(g.length)} بدون ${R1(role,'short')} في الجدول`,`${nPr(g.length)} with no ${R1(role,'short')}`)}</div>`:''}`;
+}
+function rulesCard(){
+  const R=rules(S), v=violations();
+  return `<div class="card"><div class="ch"><b>${tr('فحص قواعد الأئمة','Imam rules check')}</b><small>${tr(`الحد: ${R.maxTotal} صلوات · ${R.maxJahri} جهرية · ${R.maxFajr} فجر`,`Limits: ${R.maxTotal} prayers · ${R.maxJahri} jahri · ${R.maxFajr} Fajr`)}</small></div>
+  <table class="tbl"><thead><tr><th>${tr('الإمام','Imam')}</th><th>${tr('الصلوات','Prayers')}</th><th>${tr('الجهرية','Jahri')}</th><th>${tr('الفجر','Fajr')}</th></tr></thead><tbody>
+  ${people('i').filter(p=>!p.withdrawn).map(p=>{ const L=iload(S,p.id), c=(x,m)=>`<td class="${x>m?'over':''}">${x}</td>`;
+    return `<tr><td>${pdot(p.id)}${esc(p.name)}</td>${c(L.total,R.maxTotal)}${c(L.jahri,R.maxJahri)}${c(L.fajr,R.maxFajr)}</tr>`; }).join('')}
+  </tbody></table>${v.length?`<div class="warn">${v.map(x=>`<b>${esc(x.p.name)}</b>: ${x.m.join(tr('، ',', '))}`).join('<br>')}</div>`:`<div class="okl">${tr('كل الأئمة ضمن القواعد ✓','All imams are within the rules ✓')}</div>`}</div>`;
+}
+
+// ----- الطلبات -----
+const canCover = (e,me) => !!(me && me.role===e.role && me.id!==e.pid && !me.withdrawn && e.date>=today() && !e.cover);
+function reqCard(e,me){
+  return `<div class="card req"><div class="rq1"><b>${slotName(e.role,e.pr)}</b><span class="mut sm">${fmtDate(e.date)} · ${fmtTime(times(e.date)[e.pr])}</span></div>
+  <div class="rq2">${tr('اعتذر:','Excused:')} ${pdot(e.pid)}<b>${esc(e.pn)}</b>${e.reason?` <span class="mut">— ${esc(e.reason)}</span>`:''}</div>
+  <div class="row2">${canCover(e,me)?`<button class="btn pri" data-a="cover" data-id="${esc(e.id)}">${tr('أنا آخذها',"I'll take it")}</button>`:''}
+  <a class="btn wa" href="${waHref(waNeed([e]))}" target="_blank" rel="noopener">${ICON.chat} ${tr('واتساب','WhatsApp')}</a>
+  <button class="btn sec" data-a="slot" data-r="${esc(e.role)}" data-d="${esc(e.date)}" data-p="${esc(e.pr)}">${tr('تفاصيل','Details')}</button></div></div>`;
+}
+function logRow(e){
+  const st=e.cover?`<span class="chip amb">${tr('غطّاها','Covered by')} ${esc(short(e.cn||pname(e.cover)))}</span>`:e.date<today()?`<span class="chip gray">${tr('لم تُغطَّ','Not covered')}</span>`:`<span class="chip red">${tr('مفتوحة','Open')}</span>`;
+  return `<button class="lrow" data-a="slot" data-r="${esc(e.role)}" data-d="${esc(e.date)}" data-p="${esc(e.pr)}"><div>${pdot(e.pid)}<b>${esc(e.pn)}</b> <span class="mut">· ${slotName(e.role,e.pr)}</span><div class="mut sm">${fmtDate(e.date)}${e.reason?` — ${esc(e.reason)}`:''}</div></div>${st}</button>`;
+}
+function vReq(){
+  const me=meP(), open=openReqs(), term=S.cfg.term, rf=ui.reqRole;
+  let h=`<h2 class="sec">${tr('تحتاج بديل','Needs cover')}</h2>`;
+  h+=open.length?open.map(e=>reqCard(e,me)).join(''):`<div class="card empty">${tr('ما فيه طلبات مفتوحة الحين','No open requests right now')}</div>`;
+  const log=allEx().filter(e=>e.term===term&&(!rf||e.role===rf)).sort((a,b)=>-sortEx(a,b));
+  h+=`<h2 class="sec">${tr('سجل الاعتذارات','Excuse log')} <small>${tr('فصل','Term')} ${esc(term)}</small></h2>
+  <div class="seg sm"><button class="${!rf?'on':''}" data-a="reqRole" data-r="">${tr('الكل','All')}</button><button class="${rf==='m'?'on':''}" data-a="reqRole" data-r="m">${R1('m','many')}</button><button class="${rf==='i'?'on':''}" data-a="reqRole" data-r="i">${R1('i','many')}</button></div>`;
+  h+=log.length?`<div class="card list">${log.map(logRow).join('')}</div>`:`<div class="card empty">${tr('ما فيه اعتذارات مسجلة','No excuses recorded')}</div>`;
+  return h;
+}
+
+// ----- صفحتي -----
+function pickerHTML(inSheet){
+  const grp=r=>`<div class="pkg"><h3>${R1(r,'many')}</h3><div class="pkl">${people(r).map(p=>`<button class="pk ${ui.me===p.id?'on':''}" data-a="setMe" data-id="${esc(p.id)}">${pdot(p.id)}${esc(p.name)}</button>`).join('')||`<span class="mut">${tr('ما فيه أسماء','No names yet')}</span>`}</div></div>`;
+  return `<div class="${inSheet?'':'card'}"><b class="ttl">${tr('مين أنت؟','Who are you?')}</b><div class="mut sm">${tr('اختر اسمك عشان تشوف صلواتك وتقدر تعتذر أو تغطي عن غيرك.','Pick your name to see your prayers, excuse yourself, or cover for others.')}</div>${grp('m')}${grp('i')}
+  ${inSheet&&!ui.me?`<button class="btn ghost" data-a="skipPick">${tr('أتصفح بس','Just browsing')}</button>`:''}${ui.me?`<button class="btn ghost" data-a="clearMe">${tr('مو أنا / خروج من الاسم','Not me / sign out')}</button>`:''}</div>`;
+}
+function vMe(){
+  const me=meP(); if(!me) return pickerHTML(false);
+  const term=S.cfg.term, t=today(), exs=allEx().filter(e=>e.term===term);
+  const weekly=weeklyOf(S,me.role,me.id), R=rules(S);
+  let h=`<div class="card"><div class="pf1"><div class="big" style="background:${safe(me.color)};color:${textOn(me.color)}">${esc(String(me.name).trim().charAt(0))}</div><div><b>${esc(me.name)}</b><div class="mut sm">${R1(me.role,'one')}${me.reserve?tr(' · احتياطي',' · reserve'):''}${me.withdrawn?tr(' · معتذر عن الفصل',' · withdrawn this term'):''}</div></div><button class="lnk" data-a="pick">${tr('تغيير','Change')}</button></div>
+  <div class="stats"><div><b>${weekly.length}</b><span>${tr('صلواتي بالأسبوع','Weekly prayers')}</span></div><div><b>${exs.filter(e=>e.pid===me.id).length}</b><span>${tr('اعتذاراتي','My excuses')}</span></div><div><b>${exs.filter(e=>e.cover===me.id).length}</b><span>${tr('غطّيت عن غيري','Covers I took')}</span></div></div>
+  ${me.role==='i'?(()=>{const L=iload(S,me.id); return `<div class="load">${tr(`${L.total}/${R.maxTotal} صلوات · ${L.jahri}/${R.maxJahri} جهرية · ${L.fajr}/${R.maxFajr} فجر`,`${L.total}/${R.maxTotal} prayers · ${L.jahri}/${R.maxJahri} jahri · ${L.fajr}/${R.maxFajr} Fajr`)}</div>`;})():''}</div>`;
+  const up=[], now=new Date(), nowH=now.getHours()+now.getMinutes()/60;
+  for(let i=0;i<14;i++){ const d=addDays(t,i); for(const p of PR){ if(i===0&&times(d)[p.k]<nowH-0.5) continue; const I=slotInfo(me.role,d,p.k);
+    if(I.ex?.cover===me.id) up.push({...I,asCover:true}); else if(I.pid===me.id&&!I.closed) up.push(I); } }
+  h+=`<h2 class="sec">${tr('صلواتي القادمة','My upcoming prayers')} <small>${tr('أسبوعين','next 2 weeks')}</small></h2>`;
+  if(!up.length) h+=`<div class="card empty">${tr('ما عندك صلوات في الأسبوعين الجاية','No prayers in the next two weeks')}</div>`;
+  else h+=`<form class="card list" data-form id="upf">${up.map(I=>{
+      const can=!I.asCover&&!I.ex;
+      const chip=I.asCover?`<span class="chip amb">${tr('بدل','for')} ${esc(short(I.ex.pn))}</span>`:I.ex?(I.ex.cover?`<span class="chip amb">${tr('بدلك','covered by')} ${esc(short(I.ex.cn))}</span>`:`<span class="chip red">${tr('معتذر','Excused')}</span>`):'';
+      return `<label class="urow">${can?`<input type="checkbox" name="u" value="${I.role}|${I.date}|${I.pr}">`:'<span class="cbsp"></span>'}<span class="ut"><b>${prN(I.pr)}</b> · ${fmtDate(I.date)} <span class="mut sm">${fmtTime(times(I.date)[I.pr])}</span></span>${chip}</label>`;
+    }).join('')}<button type="button" class="btn dan" data-a="multiEx">${tr('اعتذر عن المحدد','Excuse selected')}</button></form>`;
+  const cov=openReqs().filter(e=>canCover(e,me));
+  if(cov.length) h+=`<h2 class="sec">${tr('تقدر تغطيها','You can cover')}</h2>${cov.map(e=>reqCard(e,me)).join('')}`;
+  if(!me.withdrawn){
+    const g=gaps(me.role);
+    h+=`<h2 class="sec">${tr('صلوات فاضية تقدر تختارها','Open prayers you can take')} <small>${tr('كل أسبوع','weekly')}</small></h2>`;
+    if(!g.length) h+=`<div class="card empty">${tr('كل الصلوات مأخوذة','All prayers are taken')}</div>`;
+    else h+=`<div class="card list">${PR.filter(p=>g.some(x=>x.pr===p.k)).map(p=>{ const blk=me.role==='i'&&overBy(S,me.id,p.k).length;
+      return `<div class="gp"><b>${prN(p.k)}</b><div class="chips">${g.filter(x=>x.pr===p.k).map(x=>`<button class="${blk?'off':''}" data-a="slot" data-r="${me.role}" data-d="${nextDateFor(x.day)}" data-p="${p.k}">${dayS(dayByKey(x.day))}</button>`).join('')}</div></div>`; }).join('')}<div class="mut sm" style="margin-top:6px">${tr('اضغط على اليوم عشان تختار الصلاة.','Tap a day to take that prayer.')}</div></div>`;
+  }
+  if(weekly.length){
+    const sorted=weekly.map(k=>k.split('_')).sort((a,b)=>DAYS.findIndex(d=>d.k===a[0])-DAYS.findIndex(d=>d.k===b[0])||PRK[a[1]].i-PRK[b[1]].i);
+    h+=`<h2 class="sec">${tr('صلواتي في الجدول','My weekly schedule')}</h2><div class="card"><div class="chips">${sorted.map(([dk,pr])=>`<button data-a="slot" data-r="${me.role}" data-d="${nextDateFor(dk)}" data-p="${pr}">${prN(pr)} · ${dayN(dayByKey(dk))}</button>`).join('')}</div><div class="mut sm" style="margin-top:8px">${tr('اضغط على أي صلاة لو تبي تتركها من جدولك.','Tap a prayer if you want to drop it from your schedule.')}</div></div>`;
+  }
+  return h;
+}
+
+// ----- التقرير -----
+function vRep(){
+  const terms=[...new Set([S.cfg.term,...allEx().map(e=>String(e.term||'')).filter(Boolean)])];
+  const term=terms.includes(ui.repTerm)?ui.repTerm:S.cfg.term, t=today();
+  const exs=allEx().filter(e=>String(e.term)===term);
+  const cov=exs.filter(e=>e.cover).length, miss=exs.filter(e=>!e.cover&&e.date<t).length, open=exs.length-cov-miss;
+  let h=`<div class="ponly"><h1>${tr('تقرير الأذان والإمامة','Adhan & Imamate Report')}</h1><p>${esc(mName(MS()))} · ${tr('فصل','Term')} ${esc(term)} · ${fmtDate(t)}</p></div>
+  <div class="ch noprint" style="margin:6px 4px 10px"><h2 class="sec" style="margin:0">${tr('تقرير فصل','Term report')} ${esc(term)}</h2>${terms.length>1?`<select class="in" style="width:auto;padding:6px 10px" data-ch="repTerm">${terms.map(x=>`<option value="${esc(x)}" ${x===term?'selected':''}>${tr('فصل','Term')} ${esc(x)}</option>`).join('')}</select>`:''}</div>
+  <div class="tiles"><div><b>${exs.length}</b><span>${tr('اعتذار','Excuses')}</span></div><div><b>${cov}</b><span>${tr('تمت تغطيتها','Covered')}</span></div><div><b>${miss}</b><span>${tr('لم تُغطَّ','Not covered')}</span></div><div><b>${open}</b><span>${tr('مفتوحة','Open')}</span></div></div>`;
+  for(const r of ['m','i']){
+    h+=`<div class="card"><div class="ch"><b>${R1(r,'many')}</b></div><table class="tbl"><thead><tr><th>${tr('الاسم','Name')}</th><th>${tr('صلواته','Weekly')}</th><th>${tr('اعتذر','Excused')}</th><th>${tr('غطّى','Covered')}</th><th>${tr('لم تُغطَّ','Missed')}</th></tr></thead><tbody>
+    ${people(r).map(p=>{ const mine=exs.filter(e=>e.pid===p.id), ms=mine.filter(e=>!e.cover&&e.date<t).length;
+      return `<tr><td>${pdot(p.id)}${esc(p.name)}${p.withdrawn?` <em class="r">${tr('معتذر','withdrawn')}</em>`:''}</td><td>${weeklyOf(S,r,p.id).length}</td><td class="${mine.length?'hl':''}">${mine.length}</td><td>${exs.filter(e=>e.cover===p.id).length}</td><td class="${ms?'over':''}">${ms}</td></tr>`; }).join('')||`<tr><td colspan="5" class="mut">${tr('ما فيه أسماء','No names yet')}</td></tr>`}
+    </tbody></table></div>`;
+  }
+  h+=`<div class="card"><div class="ch"><b>${tr('تفاصيل الاعتذارات','Excuse details')}</b></div>${exs.length?`<table class="tbl det"><thead><tr><th>${tr('التاريخ','Date')}</th><th>${tr('الصلاة','Prayer')}</th><th>${tr('المعتذر','Excused')}</th><th>${tr('السبب','Reason')}</th><th>${tr('البديل','Cover')}</th></tr></thead><tbody>${exs.sort(sortEx).map(e=>`<tr><td>${fmtShort(e.date)}</td><td>${slotName(e.role,e.pr)}</td><td>${esc(e.pn)}</td><td>${esc(e.reason||'—')}</td><td>${e.cover?esc(e.cn||pname(e.cover)):e.date<t?`<span class="tred">${tr('لم تُغطَّ','Not covered')}</span>`:tr('مفتوحة','Open')}</td></tr>`).join('')}</tbody></table>`:`<div class="mut">${tr('ما فيه اعتذارات في هذا الفصل','No excuses this term')}</div>`}</div>
+  <button class="btn light noprint" data-a="print">${ICON.print} ${tr('طباعة التقرير / حفظ PDF','Print / save as PDF')}</button>`;
+  return h;
+}
+
+// ----- الإعدادات -----
+function vSet(){
+  const adm=isAdmin(), me=meP(), topic=String(S.cfg.ntfy||'');
+  let h=`<div class="card"><div class="ch"><b>${tr('اللغة','Language')}</b></div><div class="seg" style="margin:0"><button class="${ui.lang==='ar'?'on':''}" data-a="setLang" data-l="ar">العربية</button><button class="${ui.lang==='en'?'on':''}" data-a="setLang" data-l="en">English</button></div></div>
+  <div class="card"><div class="ch"><b>${tr('المسجد','Mosque')}</b></div><div class="kv"><span>${tr('المسجد الحالي','Current mosque')}</span><div>${esc(tr(MS().ar,MS().en))}</div></div><button class="btn sec" data-a="mosques">${tr('تغيير المسجد','Change mosque')}</button></div>
+  <div class="card"><div class="ch"><b>${tr('حالة الربط','Connection')}</b></div>${store.kind==='fire'?`<div class="okl">${tr('متصل بقاعدة البيانات — أي تعديل يوصل للكل لحظياً','Connected — every change reaches everyone instantly')}</div>`:`<div class="warn">${tr('وضع تجريبي: البيانات محفوظة على هذا الجهاز فقط. تتشارك مع الكل بعد ما تنضاف إعدادات قاعدة البيانات في الملف.','Demo mode: data is saved on this device only. It will be shared with everyone once the database settings are added to the file.')}</div>`}</div>
+  <div class="card"><div class="ch"><b>${tr('التنبيهات على الجوال','Phone notifications')}</b></div>${topic?`<ol class="steps">
+    <li>${tr('نزّل تطبيق «ntfy» المجاني:','Install the free “ntfy” app:')} <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">${tr('آيفون','iPhone')}</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">${tr('أندرويد','Android')}</a></li>
+    <li>${tr('افتحه واضغط <b>+</b> واكتب اسم القناة بالضبط:','Open it, tap <b>+</b> and enter this topic exactly:')}<div class="code"><span>${esc(topic)}</span><button class="lnk" data-a="copy" data-t="${esc(topic)}">${ICON.copy} ${tr('نسخ','Copy')}</button></div></li>
+    <li>${tr('اسمح بالإشعارات. أي اعتذار أو تغطية في هذا المسجد يوصلك فوراً.','Allow notifications. Every excuse or cover in this mosque reaches you instantly.')}</li></ol>${adm?`<button class="btn sec" data-a="testPush">${tr('أرسل إشعار تجربة للكل','Send a test notification to everyone')}</button>`:''}`:`<div class="mut">${tr('المشرف ما حدد قناة التنبيهات للحين.',"The supervisor hasn't set a notification topic yet.")}</div>`}</div>
+  <div class="card"><div class="ch"><b>${tr('اسمي','My name')}</b></div><div class="kv"><span>${tr('مسجل باسم','Signed in as')}</span><div>${me?`${pdot(me.id)}${esc(me.name)}`:'—'}</div></div><button class="btn sec" data-a="pick">${me?tr('تغيير الاسم','Change name'):tr('اختر اسمك','Pick your name')}</button></div>`;
+  if(!S.cfg.pin) h+=`<form class="card" data-form id="fPin"><div class="ch"><b>${tr('رمز المشرف','Supervisor PIN')}</b></div><div class="mut sm">${tr('ما فيه رمز لهذا المسجد للحين. عيّنه عشان يكون تعديل الجدول والأسماء والإعدادات عندك بس.','This mosque has no PIN yet. Set one so only you can edit the schedule, names and settings.')}</div>
+    <label class="f">${tr('الرمز (4 أرقام أو أكثر)','PIN (4+ digits)')}</label><input class="in" name="p1" type="password" inputmode="numeric" autocomplete="new-password"><input class="in mt" name="p2" type="password" inputmode="numeric" placeholder="${tr('أعد كتابة الرمز','Repeat PIN')}" autocomplete="new-password">
+    <button type="button" class="btn pri" data-a="setPin">${tr('حفظ الرمز','Save PIN')}</button></form>`;
+  else if(!adm) h+=`<form class="card" data-form id="fLogin"><div class="ch"><b>${tr('دخول المشرف','Supervisor login')}</b></div><input class="in" name="pin" type="password" inputmode="numeric" placeholder="${tr('رمز المشرف','Supervisor PIN')}" autocomplete="current-password"><button type="button" class="btn pri" data-a="login">${tr('دخول','Log in')}</button></form>`;
+  else h+=adminPanels();
+  return h;
+}
+function adminPanels(){
+  const c=S.cfg, R=rules(S);
+  return `<div class="adminhd"><b>${tr('لوحة المشرف','Supervisor panel')}</b><button class="lnk" data-a="logout">${tr('خروج من وضع المشرف','Exit supervisor mode')}</button></div>
+  <form class="card" data-form id="fGen"><div class="ch"><b>${tr('بيانات عامة','General')}</b></div>
+    <label class="f">${tr('الفصل الحالي','Current term')}</label><input class="in" name="term" value="${esc(c.term)}" maxlength="20">
+    <div class="mut sm" style="margin-top:4px">${tr('تغيير الفصل يبدأ عدّاد اعتذارات جديد، والفصول القديمة تبقى في التقرير.','Changing the term starts a new excuse count; past terms stay in the report.')}</div>
+    <label class="f">${tr('قناة التنبيهات (حروف إنجليزية وأرقام)','Notification topic (English letters and numbers)')}</label><input class="in" name="ntfy" value="${esc(c.ntfy||'')}" dir="ltr" maxlength="64">
+    <button type="button" class="btn pri" data-a="saveGen">${tr('حفظ','Save')}</button></form>
+  <form class="card" data-form id="fRules"><div class="ch"><b>${tr('قواعد الأئمة','Imam rules')}</b></div>
+    <div class="g3"><div><label class="f">${tr('أعلى عدد صلوات','Max prayers')}</label><input class="in" name="maxTotal" type="number" min="0" value="${R.maxTotal}"></div><div><label class="f">${tr('أعلى جهرية','Max jahri')}</label><input class="in" name="maxJahri" type="number" min="0" value="${R.maxJahri}"></div><div><label class="f">${tr('أعلى فجر','Max Fajr')}</label><input class="in" name="maxFajr" type="number" min="0" value="${R.maxFajr}"></div></div>
+    <button type="button" class="btn pri" data-a="saveRules">${tr('حفظ','Save')}</button></form>
+  ${['m','i'].map(r=>`<div class="card"><div class="ch"><b>${R1(r,'many')}</b><button class="lnk" data-a="pEdit" data-id="" data-r="${r}">+ ${tr('إضافة','Add')} ${R1(r,'short')}</button></div><div class="list" style="padding:0">${people(r).map(p=>`<button class="lrow" data-a="pEdit" data-id="${esc(p.id)}"><span>${pdot(p.id)}${esc(p.name)}${p.reserve?` <em>${tr('احتياطي','reserve')}</em>`:''}${p.withdrawn?` <em class="r">${tr('معتذر','withdrawn')}</em>`:''}</span><span class="chev">${fwd()}</span></button>`).join('')||`<div class="mut">${tr('ما فيه أسماء','No names yet')}</div>`}</div></div>`).join('')}
+  <div class="card"><div class="ch"><b>${tr('تعديل الجدول','Editing the schedule')}</b></div><div class="mut sm">${tr('اضغط على أي صلاة في الجدول ← «خيارات المشرف»: تعيّن شخص، تكتب ملاحظة مثل «درس»، تسجل بديل، أو تقفل الصلاة.','Tap any prayer in the schedule → “Supervisor options” to assign someone, add a note like “lesson”, record a cover, or close the prayer.')}</div></div>
+  <form class="card" data-form id="fPin"><div class="ch"><b>${tr('تغيير رمز المشرف','Change supervisor PIN')}</b></div><input class="in" name="p1" type="password" inputmode="numeric" placeholder="${tr('الرمز الجديد','New PIN')}" autocomplete="new-password"><input class="in mt" name="p2" type="password" inputmode="numeric" placeholder="${tr('أعد كتابته','Repeat it')}" autocomplete="new-password"><button type="button" class="btn sec" data-a="setPin">${tr('تغيير الرمز','Change PIN')}</button></form>`;
+}
+
+// ---------- النوافذ ----------
+const head=(t,s='')=>`<div class="shh"><b>${t}</b>${s?`<span>${s}</span>`:''}</div>`;
+const kv=(k,v)=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`;
+function shSlot({role,date,pr}){
+  if(!ROLE[role]||!PRK[pr]||!validDate(date)) return head(tr('خانة غير صحيحة','Invalid slot'));
+  const I=slotInfo(role,date,pr), me=meP(), dn=dayN(dayOf(date));
+  const every=tr(`كل ${dn}`,`every ${dn}`);
+  let h=head(slotName(role,pr),`${fmtDate(date)} · ${fmtTime(times(date)[pr])}`)+'<div class="kvs">';
+  h+=kv(tr(`المسؤول كل ${dn}`,`Assigned every ${dn}`), I.closed?`<span class="mut">${tr('غير مطلوبة','Not needed')}</span>`:I.p?`${pdot(I.pid)}${esc(I.p.name)}${I.p.withdrawn?` <em class="r">${tr('معتذر','withdrawn')}</em>`:''}`:`<span class="mut">${tr('لا أحد','Nobody')}</span>`);
+  if(I.note) h+=kv(tr('ملاحظة','Note'),esc(I.note));
+  if(I.ex){ h+=kv(tr('اعتذر هذا اليوم','Excused this day'),`${pdot(I.ex.pid)}${esc(I.ex.pn)}${I.ex.reason?`<div class="mut sm">${esc(I.ex.reason)}</div>`:''}`);
+    h+=kv(tr('البديل','Cover'),I.ex.cover?`${pdot(I.ex.cover)}${esc(I.ex.cn||pname(I.ex.cover))}`:I.past?`<span class="tred">${tr('لم تُغطَّ','Not covered')}</span>`:`<span class="tred">${tr('مطلوب بديل','Cover needed')}</span>`); }
+  h+='</div>';
+  const same=me&&me.role===role&&!me.withdrawn;
+  if(I.st==='open'){
+    if(same&&me.id!==I.ex.pid) h+=`<button class="btn pri" data-a="cover" data-id="${esc(I.exid)}">${tr('أنا آخذها',"I'll take it")}</button>`;
+    else if(!me) h+=`<button class="btn sec" data-a="pick">${tr('اختر اسمك عشان تاخذها','Pick your name to take it')}</button>`;
+    h+=`<a class="btn wa" href="${waHref(waNeed([{...I.ex}]))}" target="_blank" rel="noopener">${ICON.chat} ${tr('أرسل الطلب في واتساب','Share on WhatsApp')}</a>`;
+    if(me&&me.id===I.ex.pid) h+=`<button class="btn ghost" data-a="cancelEx" data-id="${esc(I.exid)}">${tr('ألغِ اعتذاري (بحضر)',"Cancel my excuse (I'll be there)")}</button>`;
+  } else if(I.st==='covered'){
+    if(me&&me.id===I.ex.cover&&!I.past) h+=`<button class="btn ghost" data-a="uncover" data-id="${esc(I.exid)}">${tr('ما أقدر أغطيها (ألغِ تغطيتي)',"I can't make it (cancel my cover)")}</button>`;
+  } else if(I.st==='ok'){
+    if(me&&me.id===I.pid){
+      if(!I.past) h+=`<button class="btn dan" data-a="exStart" data-items="${role}|${date}|${pr}">${tr('أعتذر عن هذا اليوم','Excuse me for this day')}</button>`;
+      h+=`<button class="btn ghost" data-a="release">${tr(`أترك هذي الصلاة من جدولي (${every})`,`Drop it from my schedule (${every})`)}</button>`;
+    }
+  } else if(I.st==='empty'||I.st==='withdrawn'){
+    if(same){ const blk=role==='i'?overBy(S,me.id,pr):[];
+      h+=blk.length?`<div class="warn">${tr('ما تقدر تختارها:',"You can't take it:")} ${esc(blk.join(tr('، ',', ')))}</div>`:`<button class="btn pri" data-a="claim" data-r="${role}" data-day="${I.day}" data-p="${pr}">${tr(`أختار هذي الصلاة (${every})`,`Take this prayer (${every})`)}</button>`; }
+    else if(!me) h+=`<button class="btn sec" data-a="pick">${tr('اختر اسمك عشان تختارها','Pick your name to take it')}</button>`;
+  }
+  if(isAdmin()) h+=adminSlot(I);
+  return h;
+}
+function adminSlot(I){
+  const dn=dayN(dayOf(I.date)), ps=people(I.role);
+  let h=`<details class="admx" ${sheet?.admOpen?'open':''}><summary>${tr('خيارات المشرف','Supervisor options')}</summary><form data-form id="fA">
+  <label class="f">${tr(`المسؤول كل ${dn}`,`Assigned every ${dn}`)}</label><select class="in" name="who"><option value="">${tr('لا أحد','Nobody')}</option>${ps.map(p=>`<option value="${esc(p.id)}" ${p.id===I.pid?'selected':''}>${esc(p.name)}${p.withdrawn?tr(' (معتذر)',' (withdrawn)'):''}</option>`).join('')}</select>
+  <button type="button" class="btn sec" data-a="aAssign">${tr('حفظ التعيين','Save assignment')}</button>
+  <label class="f">${tr('ملاحظة على الخانة','Note on this slot')}</label><input class="in" name="note" value="${esc(I.note)}" placeholder="${tr('مثل: درس','e.g. lesson')}" maxlength="30">
+  <button type="button" class="btn sec" data-a="aNote">${tr('حفظ الملاحظة','Save note')}</button>`;
+  if(I.ex){ h+=`<label class="f">${tr('البديل في','Cover on')} ${esc(fmtDate(I.date))}</label><select class="in" name="cov"><option value="">${tr('بدون بديل','No cover')}</option>${ps.filter(p=>p.id!==I.ex.pid).map(p=>`<option value="${esc(p.id)}" ${p.id===I.ex.cover?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
+    <button type="button" class="btn sec" data-a="aCover">${tr('حفظ البديل','Save cover')}</button><button type="button" class="btn ghost" data-a="cancelEx" data-id="${esc(I.exid)}">${tr('حذف الاعتذار','Delete excuse')}</button>`; }
+  else if(I.st==='ok') h+=`<button type="button" class="btn ghost" data-a="exStart" data-items="${I.role}|${I.date}|${I.pr}">${tr('سجّل اعتذار نيابة عن','Record an excuse for')} ${esc(I.p.name)}</button>`;
+  h+=`<button type="button" class="btn ghost" data-a="aClose">${I.closed?tr('فتح الصلاة (تصير مطلوبة)','Open this prayer (needed)'):tr('قفل الصلاة (غير مطلوبة)','Close this prayer (not needed)')}</button></form></details>`;
+  return h;
+}
+function shExcuse({items}){
+  return head(tr('تأكيد الاعتذار','Confirm excuse'),items.length>1?nPr(items.length):'')+`<div class="kvs">${items.map(it=>`<div class="lrow st"><b>${slotName(it.role,it.pr)}</b><span class="mut sm">${fmtDate(it.date)}</span></div>`).join('')}</div>
+  <form data-form id="fEx"><label class="f">${tr('السبب (اختياري)','Reason (optional)')}</label><input class="in" name="reason" maxlength="80" placeholder="${tr('مثل: سفر، اختبار، ظرف','e.g. travel, exam, emergency')}"></form>
+  <div class="mut sm" style="margin-top:8px">${tr('بيوصل تنبيه للكل عشان أحد ياخذ مكانك، وينحسب لك اعتذار في تقرير الفصل.','Everyone gets notified so someone can take your place, and it counts as an excuse in the term report.')}</div>
+  <button class="btn dan" data-a="exConfirm">${tr('تأكيد الاعتذار','Confirm excuse')}</button><button class="btn ghost" data-a="close">${tr('تراجع','Back')}</button>`;
+}
+function shDone({title,text,wa}){
+  return `<div class="done">${ICON.check}<b>${esc(title)}</b><p>${esc(text)}</p></div>${wa?`<a class="btn wa" href="${waHref(wa)}" target="_blank" rel="noopener">${ICON.chat} ${tr('أرسل للقروب في واتساب','Send to the WhatsApp group')}</a>`:''}<button class="btn ghost" data-a="close">${tr('تم','Done')}</button>`;
+}
+function shConfirm({title,text,ok,danger}){
+  return head(esc(title))+`<p style="margin:4px 2px 6px">${esc(text)}</p><button class="btn ${danger?'dan':'pri'}" data-a="confirmOk">${esc(ok)}</button><button class="btn ghost" data-a="close">${tr('إلغاء','Cancel')}</button>`;
+}
+function shPerson({id,r}){
+  if(id&&!S.people[id]) return head(tr('الاسم انحذف','This name was deleted'));
+  const p=id?S.people[id]:{name:'',role:r||'m',color:PALETTE[Object.keys(S.people).length%PALETTE.length],reserve:false,withdrawn:false};
+  const col=PALETTE.includes(p.color)?p.color:PALETTE[0];
+  return head(id?`${tr('تعديل','Edit')} ${esc(p.name)}`:`${tr('إضافة','Add')} ${R1(ROLE[p.role]?p.role:'m','short')}`)+`<form data-form id="fP">
+  <label class="f">${tr('الاسم','Name')}</label><input class="in" name="name" value="${esc(p.name)}" maxlength="40">
+  <label class="f">${tr('الدور','Role')}</label><div class="seg"><label><input type="radio" name="role" value="m" ${p.role==='m'?'checked':''}><span>${R1('m','one')}</span></label><label><input type="radio" name="role" value="i" ${p.role==='i'?'checked':''}><span>${R1('i','one')}</span></label></div>
+  <label class="f">${tr('اللون في الجدول','Color in the schedule')}</label><div class="pal">${PALETTE.map(c=>`<label><input type="radio" name="color" value="${c}" ${c===col?'checked':''}><i style="background:${c}"></i></label>`).join('')}</div>
+  <label class="ck"><input type="checkbox" name="reserve" ${p.reserve?'checked':''}> ${tr('احتياطي','Reserve')}</label>
+  <label class="ck"><input type="checkbox" name="withdrawn" ${p.withdrawn?'checked':''}> ${tr('معتذر عن الفصل (صلواته تبان شاغرة)','Withdrawn this term (their prayers show as open)')}</label>
+  <button type="button" class="btn pri" data-a="pSave" data-id="${esc(id||'')}">${tr('حفظ','Save')}</button>
+  ${id?`<button type="button" class="btn ghost" data-a="pDel" data-id="${esc(id)}" style="color:var(--red)">${tr('حذف','Delete')} ${esc(p.name)}</button>`:''}</form>`;
+}
+function shMosques(){ return head(tr('اختر المسجد','Choose a mosque'))+`<div class="mqs">${mosqueList()}</div>`; }
+function renderSheet(anim){
+  if(!sheet) return;
+  const body=({slot:shSlot,excuse:shExcuse,done:shDone,confirm:shConfirm,pick:()=>pickerHTML(true),person:shPerson,mosques:shMosques})[sheet.type](sheet);
+  const root=$('#sheet'), sc=root.querySelector('.sh')?.scrollTop||0;
+  root.innerHTML=`<div class="ov ${anim?'anim':''}"><div class="sh" role="dialog" aria-modal="true"><div class="grab"></div><button class="x" data-a="close" aria-label="${tr('إغلاق','Close')}">${ICON.x}</button>${body}</div></div>`;
+  if(!anim) root.querySelector('.sh').scrollTop=sc;
+  document.body.classList.add('lock');
+}
+function openSheet(s){ if(confirmCb){ const cb=confirmCb; confirmCb=null; cb(false); } sheet=s; ui.dirty=false; renderSheet(true); }
+function closeSheet(){ if(confirmCb){ const cb=confirmCb; confirmCb=null; cb(false); } sheet=null; ui.dirty=false; $('#sheet').innerHTML=''; document.body.classList.remove('lock'); }
+function ask(title,text,ok,danger){ return new Promise(res=>{ openSheet({type:'confirm',title,text,ok,danger}); confirmCb=res; }); }
+let tt; function toast(msg,bad){ const el=$('#toast'); el.textContent=msg; el.className='toast show'+(bad?' bad':''); clearTimeout(tt); tt=setTimeout(()=>{ el.className='toast'; },3000); }
+const itemsOf = s => String(s||'').split(',').map(x=>{ const [role,date,pr]=x.split('|'); return {role,date,pr}; }).filter(it=>ROLE[it.role]&&PRK[it.pr]&&validDate(it.date));
+
+// ---------- فتح مسجد ----------
+async function openMosque(mid){
+  if(!MQ(mid)) return;
+  if(store){ store.close(); store=null; }
+  if(sheet) closeSheet();
+  ui.mid=mid; LS.set('mosque',mid); S=null; booted=false;
+  ui.me=LS.get(K('me'))||''; adminHash=LS.get(K('adminHash'))||''; ui.tab='sched'; ui.repTerm=''; ui.reqRole=''; ui.dirty=false;
+  if(location.hash.slice(1)!==mid){ try{ history.replaceState(null,'','#'+mid); }catch{ try{ location.hash=mid; }catch{} } }
+  render(); scrollTo(0,0);
+  const st=FIREBASE_CONFIG?new FireStore(mid):new LocalStore('adhan_local_v1_'+mid);
+  store=st; st.subscribe(d=>{ if(store===st) onData(d); });
+  const to=setTimeout(()=>{ if(store===st&&!S) $('#main').innerHTML=`<div class="card empty">${tr('تعذر الاتصال بقاعدة البيانات.',"Couldn't reach the database.")}<button class="btn pri" data-a="reload">${tr('إعادة المحاولة','Retry')}</button></div>`; },15000);
+  try{ await st.init(()=>buildSeed(mid)); clearTimeout(to); }
+  catch(err){ clearTimeout(to); console.error(err); if(store===st&&!S) $('#main').innerHTML=`<div class="card empty">${tr('تعذر التشغيل:',"Couldn't start:")} ${esc(err?.message||err)}<button class="btn pri" data-a="reload">${tr('إعادة المحاولة','Retry')}</button></div>`; }
+}
+
+// ---------- الأفعال ----------
+const FREE=new Set(['close','confirmOk','tab','pick','skipPick','setMe','clearMe','day','wk','today','view','grole','reqRole','slot','reload','lang','setLang','mosques','mosque']);
+const A={
+  reload(){ location.reload(); },
+  lang(){ ui.lang=ui.lang==='en'?'ar':'en'; LS.set('lang',ui.lang); render(); },
+  setLang(d){ ui.lang=d.l==='en'?'en':'ar'; LS.set('lang',ui.lang); render(); },
+  mosques(){ openSheet({type:'mosques'}); },
+  mosque(d){ if(d.id===ui.mid&&S){ closeSheet(); return; } openMosque(d.id); },
+  tab(d){ ui.tab=d.tab; closeSheet(); render(); scrollTo(0,0); },
+  day(d){ ui.date=d.d; render(); },
+  wk(d){ ui.date=addDays(ui.date,+d.n); render(); },
+  today(){ ui.date=today(); render(); },
+  view(d){ ui.view=d.v; LS.set('view',d.v); render(); },
+  grole(d){ ui.grole=d.r; render(); },
+  reqRole(d){ ui.reqRole=d.r; render(); },
+  slot(d){ openSheet({type:'slot',role:d.r,date:d.d,pr:d.p}); },
+  close(){ closeSheet(); },
+  confirmOk(){ const cb=confirmCb; confirmCb=null; closeSheet(); if(cb) cb(true); },
+  pick(){ openSheet({type:'pick'}); },
+  setMe(d){ if(!S.people?.[d.id]) return; ui.me=d.id; LS.set(K('me'),d.id); closeSheet(); render(); toast(tr(`أهلاً ${pname(d.id)}`,`Welcome, ${pname(d.id)}`)); },
+  clearMe(){ ui.me=''; LS.del(K('me')); closeSheet(); render(); },
+  skipPick(){ LS.set(K('skipPick'),'1'); closeSheet(); },
+  exStart(d){ const items=itemsOf(d.items); if(items.length) openSheet({type:'excuse',items}); },
+  multiEx(){ const items=itemsOf($$('#upf input[name=u]:checked').map(i=>i.value).join(',')); if(!items.length) throw new UErr(tr('حدد الصلوات اللي بتعتذر عنها','Select the prayers to excuse')); openSheet({type:'excuse',items}); },
+  async exConfirm(){
+    const items=sheet.items, reason=String($('#fEx [name=reason]')?.value||'').trim().slice(0,80), me=meP(), adm=isAdmin(), t=today();
+    let created=[];
+    await store.transact(st=>{ const patch={}; created=[];
+      for(const it of items){
+        const id=exId(it.role,it.date,it.pr);
+        if(st.ex?.[id]) throw new UErr(tr(`${prN(it.pr)} ${fmtShort(it.date)}: فيه اعتذار مسجل من قبل`,`${prN(it.pr)} ${fmtShort(it.date)}: already excused`));
+        const pid=st.sched?.[it.role]?.[`${dayKey(it.date)}_${it.pr}`];
+        if(!pid||!st.people?.[pid]) throw new UErr(tr('هذي الصلاة ما لها أحد في الجدول','Nobody is assigned to this prayer'));
+        if(!adm&&(!me||pid!==me.id)) throw new UErr(tr('هذي الصلاة مو مسجلة باسمك',"This prayer isn't assigned to you"));
+        if(!adm&&it.date<t) throw new UErr(tr('ما تقدر تعتذر عن يوم فات',"You can't excuse a past day"));
+        const e={role:it.role,date:it.date,pr:it.pr,pid,pn:st.people[pid].name,reason,at:Date.now(),term:String(st.cfg?.term||''),by:me?.id||'admin',cover:null,cn:'',coverAt:null};
+        patch[`ex.${id}`]=e; created.push({id,...e});
+      }
+      return patch; });
+    const who=created[0].pn, one=created.length===1;
+    const sent=await push(`مطلوب بديل · Cover needed${one?` · ${slotName(created[0].role,created[0].pr,'en')}`:''}`,
+      `${who} اعتذر عن:\n${created.map(e=>exLabel(e,'ar')).join('\n')}\n\n${who} can't make:\n${created.map(e=>exLabel(e,'en')).join('\n')}\n\nافتح التطبيق واضغط «أنا آخذها» · Open the app and tap “I'll take it”.`,4);
+    openSheet({type:'done',title:tr('تم تسجيل الاعتذار','Excuse recorded'),text:sent?tr('وصل إشعار للكل عشان أحد ياخذ مكانك. تقدر بعد ترسله للقروب.','Everyone was notified so someone can take your place. You can also send it to the group.'):tr('انسجل في التطبيق. أرسله للقروب عشان يوصل للكل.','Saved in the app. Send it to the group so everyone sees it.'),wa:waNeed(created)});
+  },
+  async cover(d){
+    const me=meP(); if(!me){ openSheet({type:'pick'}); return; }
+    let e=null;
+    await store.transact(st=>{ e=st.ex?.[d.id];
+      if(!e) throw new UErr(tr('هذا الطلب انلغى','This request was cancelled'));
+      if(e.cover) throw new UErr(tr(`سبقك ${e.cn||'أحد'} وأخذها، جزاه الله خير`,`${e.cn||'Someone'} already took it`));
+      if(e.pid===me.id) throw new UErr(tr('ما تقدر تغطي عن نفسك',"You can't cover for yourself"));
+      if(st.people?.[me.id]?.role!==e.role) throw new UErr(tr(`هذي ${slotName(e.role,e.pr)}، مو من دورك`,`This is a ${R1(e.role,'short')} slot, not your role`));
+      return {[`ex.${d.id}.cover`]:me.id,[`ex.${d.id}.cn`]:me.name,[`ex.${d.id}.coverAt`]:Date.now()}; });
+    push('تمت التغطية ✓ · Covered',`${me.name} بياخذ ${exLabel(e,'ar')} بدل ${e.pn}.\n${me.name} is covering ${exLabel(e,'en')} for ${e.pn}.`,3);
+    const m=MS();
+    openSheet({type:'done',title:tr('جزاك الله خير','JazakAllahu khayran'),text:tr(`انسجلت بدل ${e.pn} في ${exLabel(e)}.`,`You're covering ${exLabel(e)} for ${e.pn}.`),
+      wa:`🕌 ${m.ar} ${m.hon}\n✅ ${me.name} بياخذ ${exLabel(e,'ar')} بدل ${e.pn}.\n\n✅ ${me.name} is covering ${exLabel(e,'en')} for ${e.pn}.`});
+  },
+  async uncover(d){
+    const me=meP(); if(!(await ask(tr('إلغاء التغطية','Cancel cover'),tr('بترجع الصلاة مفتوحة وبيوصل تنبيه للكل عشان أحد ثاني ياخذها.','The prayer becomes open again and everyone is notified.'),tr('ألغِ تغطيتي','Cancel my cover'),true))) return;
+    let e=null;
+    await store.transact(st=>{ e=st.ex?.[d.id]; if(!e) throw new UErr(tr('هذا الطلب انلغى','This request was cancelled'));
+      if(e.cover!==me?.id&&!isAdmin()) throw new UErr(tr('مو أنت اللي مغطيها',"You're not the one covering it"));
+      return {[`ex.${d.id}.cover`]:null,[`ex.${d.id}.cn`]:'',[`ex.${d.id}.coverAt`]:null}; });
+    push('رجعت تحتاج بديل · Cover needed again',`${exLabel(e,'ar')} (بدل ${e.pn}) رجعت مفتوحة.\n${exLabel(e,'en')} (for ${e.pn}) is open again.`,4);
+    toast(tr('ألغينا تغطيتك','Your cover was cancelled'));
+  },
+  async cancelEx(d){
+    const adm=isAdmin(), me=meP();
+    if(!(await ask(adm?tr('حذف الاعتذار','Delete excuse'):tr('إلغاء الاعتذار','Cancel excuse'),adm?tr('بينحذف الاعتذار من السجل والعدّاد.','The excuse will be removed from the log and the count.'):tr('يعني بتحضر بنفسك، وبينحذف الاعتذار من عدّادك.',"You'll attend yourself, and the excuse is removed from your count."),adm?tr('احذف','Delete'):tr('ألغِ اعتذاري','Cancel my excuse'),true))) return;
+    let e=null;
+    await store.transact(st=>{ e=st.ex?.[d.id]; if(!e) throw new UErr(tr('الاعتذار انحذف من قبل','Already deleted'));
+      if(!adm){ if(e.pid!==me?.id) throw new UErr(tr('هذا مو اعتذارك',"This isn't your excuse")); if(e.cover) throw new UErr(tr('أحد غطاها، كلم المشرف','Someone already covered it — contact the supervisor')); }
+      return {[`ex.${d.id}`]:DEL}; });
+    if(!e.cover&&e.date>=today()) push('انلغى طلب البديل · Request cancelled',`${e.pn} بيحضر ${exLabel(e,'ar')}.\n${e.pn} will attend ${exLabel(e,'en')}.`,2);
+    toast(tr('تم الإلغاء','Cancelled'));
+  },
+  async claim(d){
+    const me=meP(); if(!me){ openSheet({type:'pick'}); return; }
+    const role=d.r, k=`${d.day}_${d.p}`;
+    if(!ROLE[role]||!PRK[d.p]||!dayByKey(d.day)) return;
+    await store.transact(st=>{
+      if(st.people?.[me.id]?.role!==role) throw new UErr(tr('هذي مو من دورك',"That's not your role"));
+      if(st.closed?.[`${role}_${k}`]) throw new UErr(tr('هذي الصلاة مقفلة','This prayer is closed'));
+      const cur=st.sched?.[role]?.[k], cp=cur&&st.people?.[cur];
+      if(cp&&!cp.withdrawn) throw new UErr(tr(`أخذها ${cp.name} قبلك`,`${cp.name} took it first`));
+      if(role==='i'){ const b=overBy(st,me.id,d.p); if(b.length) throw new UErr(b.join(tr('، ',', '))); }
+      return {[`sched.${role}.${k}`]:me.id}; });
+    closeSheet(); toast(tr(`صارت لك: ${prN(d.p)} كل ${dayN(dayByKey(d.day))}`,`It's yours: ${prN(d.p)} every ${dayN(dayByKey(d.day))}`));
+  },
+  async release(){
+    const {role,date,pr}=sheet, me=meP(), dn=dayN(dayOf(date)), k=`${dayKey(date)}_${pr}`;
+    if(!(await ask(tr('ترك الصلاة','Drop prayer'),tr(`بتنشال ${prN(pr)} كل ${dn} من جدولك وتصير شاغرة لغيرك.`,`${prN(pr)} every ${dn} will be removed from your schedule and become open.`),tr('أتركها','Drop it'),true))) return;
+    await store.transact(st=>{ if(st.sched?.[role]?.[k]!==me?.id) throw new UErr(tr('هذي الصلاة مو باسمك',"This prayer isn't yours")); return {[`sched.${role}.${k}`]:null}; });
+    toast(tr('صارت شاغرة','Now open'));
+  },
+  async aAssign(){
+    if(!isAdmin()) return; const {role,date,pr}=sheet, k=`${dayKey(date)}_${pr}`, who=$('#fA [name=who]').value||null;
+    if(who&&!S.people[who]) throw new UErr(tr('الاسم غير موجود','Name not found'));
+    const warn=who&&role==='i'&&S.sched.i[k]!==who?overBy(S,who,pr):[];
+    await store.update({[`sched.${role}.${k}`]:who}); ui.dirty=false; render();
+    toast(warn.length?tr(`انحفظ — تنبيه: ${pname(who)} ${warn.join('، ')}`,`Saved — warning: ${pname(who)} ${warn.join(', ')}`):tr('انحفظ التعيين','Assignment saved'),!!warn.length);
+  },
+  async aNote(){
+    if(!isAdmin()) return; const {role,date,pr}=sheet, v=String($('#fA [name=note]').value||'').trim().slice(0,30);
+    await store.update({[`notes.${role}_${dayKey(date)}_${pr}`]:v||DEL}); ui.dirty=false; render(); toast(tr('انحفظت الملاحظة','Note saved'));
+  },
+  async aCover(){
+    if(!isAdmin()) return; const I=slotInfo(sheet.role,sheet.date,sheet.pr); if(!I.ex) return;
+    const c=$('#fA [name=cov]').value||null;
+    await store.update(c?{[`ex.${I.exid}.cover`]:c,[`ex.${I.exid}.cn`]:pname(c),[`ex.${I.exid}.coverAt`]:Date.now()}:{[`ex.${I.exid}.cover`]:null,[`ex.${I.exid}.cn`]:'',[`ex.${I.exid}.coverAt`]:null});
+    ui.dirty=false; render(); toast(tr('انحفظ البديل','Cover saved'));
+  },
+  async aClose(){
+    if(!isAdmin()) return; const {role,date,pr}=sheet, key=`${role}_${dayKey(date)}_${pr}`;
+    await store.update({[`closed.${key}`]:S.closed[key]?DEL:true}); ui.dirty=false; render();
+  },
+  async setPin(){
+    if(S.cfg.pin&&!isAdmin()) throw new UErr(tr('لازم تدخل كمشرف أول','Log in as supervisor first'));
+    const f=$('#fPin'), p1=f.p1.value.trim(), p2=f.p2.value.trim();
+    if(p1.length<4) throw new UErr(tr('الرمز لازم 4 خانات أو أكثر','PIN must be 4+ digits')); if(p1!==p2) throw new UErr(tr('الرمزين مو متطابقين',"PINs don't match"));
+    const h=await hashPin(p1);
+    await store.transact(st=>{ if(st.cfg?.pin&&st.cfg.pin!==adminHash) throw new UErr(tr('فيه رمز مشرف من قبل','A PIN is already set')); return {'cfg.pin':h}; });
+    adminHash=h; LS.set(K('adminHash'),h); ui.dirty=false; render(); toast(tr('انحفظ رمز المشرف','PIN saved'));
+  },
+  async login(){
+    const h=await hashPin($('#fLogin [name=pin]').value.trim());
+    if(h!==S.cfg.pin) throw new UErr(tr('الرمز غلط','Wrong PIN'));
+    adminHash=h; LS.set(K('adminHash'),h); ui.dirty=false; render(); toast(tr('أهلاً بالمشرف','Welcome, supervisor'));
+  },
+  logout(){ adminHash=''; LS.del(K('adminHash')); render(); },
+  async saveGen(){
+    if(!isAdmin()) return; const f=$('#fGen');
+    const term=f.term.value.trim(), ntfy=f.ntfy.value.trim();
+    if(!term) throw new UErr(tr('اكتب الفصل','Enter the term'));
+    if(ntfy&&!/^[A-Za-z0-9_-]{1,64}$/.test(ntfy)) throw new UErr(tr('قناة التنبيهات: حروف إنجليزية وأرقام و - بس','Topic: English letters, numbers and - only'));
+    await store.update({'cfg.term':term,'cfg.ntfy':ntfy}); ui.dirty=false; render(); toast(tr('انحفظ','Saved'));
+  },
+  async saveRules(){
+    if(!isAdmin()) return; const f=$('#fRules'), n=x=>{ const v=parseInt(f[x].value,10); if(isNaN(v)||v<0) throw new UErr(tr('أرقام القواعد غير صحيحة','Invalid numbers')); return v; };
+    await store.update({'cfg.rules':{maxTotal:n('maxTotal'),maxJahri:n('maxJahri'),maxFajr:n('maxFajr')}}); ui.dirty=false; render(); toast(tr('انحفظت القواعد','Rules saved'));
+  },
+  pEdit(d){ if(isAdmin()) openSheet({type:'person',id:d.id||'',r:d.r}); },
+  async pSave(d){
+    if(!isAdmin()) return; const f=$('#fP'), fd=new FormData(f);
+    const name=String(fd.get('name')||'').trim().slice(0,40); if(!name) throw new UErr(tr('اكتب الاسم','Enter a name'));
+    const role=fd.get('role')==='i'?'i':'m', color=PALETTE.includes(fd.get('color'))?fd.get('color'):PALETTE[0];
+    const reserve=!!fd.get('reserve'), withdrawn=!!fd.get('withdrawn'), patch={};
+    let id=d.id;
+    if(id){ const old=S.people[id]; if(!old) throw new UErr(tr('الاسم انحذف','This name was deleted'));
+      if(old.role!==role){ const ks=weeklyOf(S,old.role,id);
+        if(ks.length&&!(await ask(tr('تغيير الدور','Change role'),tr(`${old.name} له ${nPr(ks.length)} في جدول ${R1(old.role,'many')}، بتصير شاغرة.`,`${old.name} has ${nPr(ks.length)} in the ${R1(old.role,'many')} schedule; they'll become open.`),tr('غيّر الدور','Change role'),true))) return;
+        for(const [k,v] of Object.entries(S.sched[old.role]||{})) if(v===id) patch[`sched.${old.role}.${k}`]=null; }
+      patch[`people.${id}`]={...old,name,role,color,reserve,withdrawn};
+    } else { id='p'+Math.random().toString(36).slice(2,9);
+      patch[`people.${id}`]={name,role,color,reserve,withdrawn,order:Math.max(0,...people(role).map(p=>p.order||0))+1}; }
+    await store.update(patch); closeSheet(); render(); toast(tr('انحفظ','Saved'));
+  },
+  async pDel(d){
+    if(!isAdmin()) return; const p=S.people[d.id]; if(!p) return;
+    const ks=weeklyOf(S,p.role,d.id);
+    if(!(await ask(tr('حذف الاسم','Delete name'),tr(`بينحذف ${p.name}${ks.length?` و${nPr(ks.length)} حقته بتصير شاغرة`:''}. اعتذاراته القديمة تبقى في السجل.`,`${p.name} will be deleted${ks.length?` and ${nPr(ks.length,'en')} will become open`:''}. Past excuses stay in the log.`),tr('احذف','Delete'),true))) return;
+    const patch={[`people.${d.id}`]:DEL};
+    for(const r of ['m','i']) for(const [k,v] of Object.entries(S.sched[r]||{})) if(v===d.id) patch[`sched.${r}.${k}`]=null;
+    await store.update(patch); if(ui.me===d.id){ ui.me=''; LS.del(K('me')); } render(); toast(tr('انحذف','Deleted'));
+  },
+  async testPush(){ toast(await push('تجربة · Test','إذا وصلك هذا الإشعار، التنبيهات شغالة ✓\nIf you got this, notifications work ✓',3)?tr('انرسل إشعار التجربة','Test sent'):tr('ما قدرنا نرسل، تأكد من اسم القناة والإنترنت',"Couldn't send — check the topic and internet"),false); },
+  async copy(d){ try{ await navigator.clipboard.writeText(d.t); toast(tr('تم النسخ','Copied')); }catch{ toast(tr('ما قدرنا ننسخ، انسخه يدوياً',"Couldn't copy — copy it manually"),true); } },
+  print(){ window.print(); }
+};
+
+document.addEventListener('click',async e=>{
+  if(e.target.classList?.contains('ov')){ closeSheet(); return; }
+  const el=e.target.closest('[data-a]'); if(!el||el.tagName==='A') return;
+  const fn=A[el.dataset.a]; if(!fn) return; e.preventDefault();
+  const free=FREE.has(el.dataset.a);
+  if(!free){ if(busy) return; busy=true; el.classList.add('busy'); }
+  try{ await fn({...el.dataset},el); }
+  catch(err){ console.error(err); toast(err instanceof UErr?err.message:tr('صار خطأ، حاول مرة ثانية','Something went wrong, try again'),true); }
+  finally{ if(!free){ busy=false; el.classList.remove('busy'); } }
+});
+document.addEventListener('input',e=>{ if(e.target.closest('[data-form]')) ui.dirty=true; });
+document.addEventListener('change',e=>{ if(e.target.dataset.ch==='repTerm'){ ui.repTerm=e.target.value; render(); } else if(e.target.closest('[data-form]')) ui.dirty=true; });
+document.addEventListener('toggle',e=>{ if(e.target.matches?.('details.admx')&&sheet) sheet.admOpen=e.target.open; },true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet) closeSheet(); });
+addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(MQ(h)&&h!==ui.mid) openMosque(h); });
+
+// ---------- التشغيل ----------
+function storeError(err){ console.error(err); toast(/permission/i.test(String(err?.code||err?.message))?tr('قاعدة البيانات رفضت الوصول. تأكد من القواعد (Rules) في Firebase.','The database refused access. Check the Firestore rules.'):tr('انقطع الاتصال بقاعدة البيانات.','Lost connection to the database.'),true); }
+function onData(d){
+  S=normalize(d);
+  if(!booted){ booted=true; if(!meP()&&!LS.get(K('skipPick'))&&Object.keys(S.people).length) setTimeout(()=>{ if(!sheet&&S&&!meP()) openSheet({type:'pick'}); },300); }
+  if(ui.dirty){ rHeader(); rBanner(); rNav(); return; }
+  render();
+}
+(function migrate(){ // نسخة المعاينة الأولى كانت لمسجد عمر فقط
+  const old=LS.get('adhan_local_v1'); if(old&&!LS.get('adhan_local_v1_omar')) LS.set('adhan_local_v1_omar',old);
+  for(const k of ['me','adminHash','skipPick']){ const v=LS.get(k); if(v&&!LS.get(k+'_omar')) LS.set(k+'_omar',v); }
+})();
+setInterval(()=>{ if(S&&!ui.dirty&&!sheet) render(); },60000);
+{ const h=location.hash.slice(1), saved=LS.get('mosque'); const mid=MQ(h)?h:MQ(saved)?saved:'';
+  if(mid) openMosque(mid); else render(); }
+</script>
+</body>
+</html>
